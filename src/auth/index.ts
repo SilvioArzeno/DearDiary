@@ -10,6 +10,7 @@ import * as db from '@/data/db';
 import * as store from '@/data/store';
 import { setSettings } from '@/data/settings';
 import { track } from '@/analytics';
+import { applyAnalyticsChoice } from '@/analytics/posthog';
 
 export const CONSENT_VERSION = '1';
 export const configured = !!supabase;
@@ -57,6 +58,7 @@ export async function refreshProfile() {
   const consent = !!data.ai_consent_at && data.ai_consent_version === CONSENT_VERSION;
   set({ consent });
   await setSettings({ analytics: data.analytics });
+  await applyAnalyticsChoice();
 }
 
 export async function initAuth() {
@@ -232,6 +234,7 @@ export async function deleteAccount(): Promise<Result> {
 // Her analytics choice is kept on the phone and in her profile.
 export async function setAnalyticsChoice(on: boolean) {
   await setSettings({ analytics: on });
+  await applyAnalyticsChoice();
   const id = state.session?.user.id;
   if (supabase && id) await supabase.from('profiles').update({ analytics: on }).eq('id', id);
 }

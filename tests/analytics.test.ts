@@ -25,3 +25,19 @@ test('no property in the allowlist can hold free text', () => {
     for (const [prop, kind] of Object.entries(spec as Record<string, unknown>))
       assert(kind === 'number' || kind === 'boolean' || Array.isArray(kind), `${name}.${prop} must be a number, boolean or fixed list`);
 });
+
+test('last check: unknown events dropped, exception messages blanked', async () => {
+  const { scrub } = await import('../src/analytics/scrub.ts');
+  assert.equal(scrub({ event: 'custom_thing', properties: { t: 'Dentista' } }), null);
+  assert.equal(scrub({ event: '$autocapture', properties: {} }), null);
+  assert.equal(scrub({ event: '$screen', properties: {} }), null);
+  assert.deepEqual(scrub({ event: 'voice_sent', properties: { words: 3 } }), { event: 'voice_sent', properties: { words: 3 } });
+  assert(scrub({ event: '$identify', properties: {} }));
+  const ex = scrub({
+    event: '$exception',
+    properties: { $exception_message: 'no entiendo "dentista el 26"', $exception_list: [{ type: 'Error', value: 'dentista el 26', stacktrace: { frames: [1] } }] },
+  })!;
+  const out = JSON.stringify(ex);
+  assert(!out.includes('dentista'));
+  assert(out.includes('"type":"Error"') && out.includes('frames'));
+});

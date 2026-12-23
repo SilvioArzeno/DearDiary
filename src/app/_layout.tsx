@@ -1,4 +1,6 @@
 import { useEffect } from 'react';
+import { AppState } from 'react-native';
+import { track } from '@/analytics';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
@@ -16,10 +18,14 @@ import { configured, initAuth, onSignOut, useAuth } from '@/auth';
 // Module scope on purpose: defines the background notification tasks before a headless start.
 import { cancelAllNotifications, startNotifications } from '@/notify';
 import { removeAppCalendar, startCalendar } from '@/calendar';
+import { applyAnalyticsChoice, identify } from '@/analytics/posthog';
+import { startItemAnalytics } from '@/analytics/items';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
+const started = Date.now();
 
 onSignOut(async () => {
+  identify(null);
   await cancelAllNotifications();
   if (settings().calendar) await removeAppCalendar();
 });
@@ -29,24 +35,34 @@ export default function Layout() {
   const ready = useAgenda((x) => x.ready);
   const authReady = useAuth((a) => a.ready);
   const signedIn = useAuth((a) => !!a.session);
+  const userId = useAuth((a) => a.session?.user.id ?? null);
 
   useEffect(() => {
     let stops: (() => void)[] = [];
     loadSettings()
+      .then(applyAnalyticsChoice)
       .then(store.load)
       .then(initAuth)
       .then(() => (configured ? undefined : seedIfEmpty()))
       .then(() => {
-        stops = [startNotifications(), startCalendar()];
+        stops = [startNotifications(), startCalendar(), startItemAnalytics()];
       });
     return () => stops.forEach((f) => f());
   }, []);
+
+  useEffect(() => {
+    if (userId) identify(userId);
+  }, [userId]);
 
   // Sync runs only while someone is signed in.
   useEffect(() => (signedIn ? startSync() : undefined), [signedIn]);
 
   useEffect(() => {
-    if (fonts && ready && authReady) SplashScreen.hideAsync().catch(() => {});
+    if (!fonts || !ready || !authReady) return;
+    SplashScreen.hideAsync().catch(() => {});
+    track('app_opened', { cold: true, ms_to_agenda: Date.now() - started });
+    const sub = AppState.addEventListener('change', (a) => a === 'active' && track('app_opened', { cold: false }));
+    return () => sub.remove();
   }, [fonts, ready, authReady]);
   if (!fonts || !ready || !authReady) return null;
 
