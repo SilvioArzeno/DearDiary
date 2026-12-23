@@ -20,6 +20,8 @@ import { wordCount } from './join';
 import { track } from '@/analytics';
 import { router } from 'expo-router';
 import { auth, configured } from '@/auth';
+import { flag } from '@/analytics/posthog';
+import { billingConfigured } from '@/billing';
 
 const KEEP_AWAKE = 'listening';
 const now = () => {
@@ -68,6 +70,7 @@ export function useVoice({ onShow, onFirstTimedItem }: Hooks) {
     if (code === 'limit') track('limit_reached', {});
     // Her words stay in the dock; after she accepts she can tap Reintentar.
     if (code === 'consent') router.push('/consent');
+    if (code === 'limit' && flag('paywall_enabled') && billingConfigured) router.push('/paywall?reason=limit');
   };
 
   const send = useCallback(

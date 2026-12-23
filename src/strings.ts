@@ -244,6 +244,36 @@ const es = {
     off: 'No',
   },
 
+  // Paywall and plan (only while the paywall_enabled flag is on)
+  paywall: {
+    title: 'Mi Agenda Plus',
+    reasonLimit: 'Hoy ya usaste todas las veces que te puedo entender gratis.',
+    benefits: [
+      'Hasta 100 cosas al día por voz',
+      'Tu agenda en todos tus teléfonos',
+      'Ayudas a que la app siga existiendo',
+    ],
+    free: 'Gratis siempre: ver tu agenda, marcar hecho, los avisos y todo lo que ya anotaste.',
+    monthly: (price: string) => `${price} al mes`,
+    yearly: (price: string) => `${price} al año`,
+    choose: (label: string) => `Suscribirme: ${label}`,
+    renews:
+      'La suscripción se renueva sola al final de cada periodo y se cobra a tu cuenta de la tienda, a menos que la canceles por lo menos 24 horas antes. Puedes cancelarla cuando quieras en los ajustes de la tienda.',
+    restore: 'Ya pagué antes',
+    restored: 'Listo, encontré tu suscripción.',
+    nothingToRestore: 'No encontré una suscripción con esta cuenta de la tienda.',
+    notNow: 'Ahora no',
+    thanks: '¡Gracias! Ya tienes Mi Agenda Plus.',
+    failed: 'No se pudo completar el pago. No se te cobró nada.',
+    unavailable: 'Los planes no están disponibles ahora. Prueba más tarde.',
+    loading: 'Buscando los precios…',
+    plan: 'Tu plan',
+    planFree: 'Gratis',
+    planPro: 'Mi Agenda Plus',
+    manage: 'Cambiar o cancelar la suscripción',
+    see: 'Ver Mi Agenda Plus',
+  },
+
   // Log entries in the dock (core.ts LogKind -> shown as is)
   logLine: (k: string, t: string, day: string, time: string | null, rep: string | null) =>
     `${t}, ${day}${time ? ', ' + time : ''}${rep ? ' (' + rep + ')' : ''}`,

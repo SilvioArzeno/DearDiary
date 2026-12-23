@@ -29,7 +29,8 @@ export type UnderstandResult = { ok: true; answer: Answer; ms: number } | { ok: 
 
 const URL_BASE = process.env.EXPO_PUBLIC_SUPABASE_URL;
 const ANON = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
-const FAKE = __DEV__ && process.env.EXPO_PUBLIC_FAKE_AI === '1';
+// Development and end-to-end builds only; production builds never set EXPO_PUBLIC_E2E.
+const FAKE = (__DEV__ || process.env.EXPO_PUBLIC_E2E === '1') && process.env.EXPO_PUBLIC_FAKE_AI === '1';
 
 // Set by the auth module once it exists; returns the signed-in user's access token.
 let tokenProvider: () => Promise<string | null> = async () => null;

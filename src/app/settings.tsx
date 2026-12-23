@@ -14,6 +14,8 @@ import { exportData } from '@/data/export';
 import * as auth from '@/auth';
 import { askExactAlarms, askNotificationPermission, exactAlarmsAllowed, notificationsAllowed, settingsChanged } from '@/notify';
 import { askCalendarPermission, calendarTurnedOn, removeAppCalendar } from '@/calendar';
+import { useFlag } from '@/analytics/posthog';
+import { billingConfigured, manage, usePro } from '@/billing';
 
 const S = s.settingsScreen;
 
@@ -38,6 +40,8 @@ export default function Settings() {
   const [msg, setMsg] = useState('');
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [busy, setBusy] = useState(false);
+  const paywall = useFlag('paywall_enabled') && billingConfigured;
+  const pro = usePro();
 
   useEffect(() => {
     track('screen_viewed', { screen: 'settings' });
@@ -133,6 +137,15 @@ export default function Settings() {
         <Toggle label={S.hideOnLockScreen} value={st.hideOnLockScreen} onChange={(v) => change({ hideOnLockScreen: v })} />
         {Platform.OS !== 'web' && <Toggle label={S.calendar} hint={S.calendarHint} value={st.calendar} onChange={toggleCalendar} />}
       </Section>
+
+      {paywall && session && (
+        <Section title={s.paywall.plan}>
+          <View style={{ gap: 10, paddingTop: 12, borderTopWidth: 1, borderColor: color.line }}>
+            <T style={{ fontFamily: font.medium, fontSize: 17 }}>{pro ? s.paywall.planPro : s.paywall.planFree}</T>
+            {pro ? <Pill label={s.paywall.manage} kind="soft" onPress={manage} /> : <Pill label={s.paywall.see} kind="soft" onPress={() => router.push('/paywall')} />}
+          </View>
+        </Section>
+      )}
 
       <Section title={s.account.title}>
         <Toggle label={S.analytics} value={st.analytics} onChange={(v) => auth.setAnalyticsChoice(v)} />

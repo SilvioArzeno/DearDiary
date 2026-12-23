@@ -20,6 +20,7 @@ import { cancelAllNotifications, startNotifications } from '@/notify';
 import { removeAppCalendar, startCalendar } from '@/calendar';
 import { applyAnalyticsChoice, identify } from '@/analytics/posthog';
 import { startItemAnalytics } from '@/analytics/items';
+import { billingUser } from '@/billing';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 const started = Date.now();
@@ -52,6 +53,7 @@ export default function Layout() {
 
   useEffect(() => {
     if (userId) identify(userId);
+    billingUser(userId);
   }, [userId]);
 
   // Sync runs only while someone is signed in.
@@ -80,6 +82,7 @@ export default function Layout() {
           <Stack.Screen name="index" />
           <Stack.Screen name="settings" />
           <Stack.Screen name="consent" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="paywall" options={{ presentation: 'modal' }} />
         </Stack.Protected>
       </Stack>
     </SafeAreaProvider>
