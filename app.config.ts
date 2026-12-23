@@ -1,5 +1,6 @@
 import type { ExpoConfig } from 'expo/config';
 import { APP } from './src/config.ts';
+import { PERMISSIONS } from './src/permissions.ts';
 
 const config: ExpoConfig = {
   name: APP.name,
@@ -27,6 +28,14 @@ const config: ExpoConfig = {
     'expo-router',
     'expo-sqlite',
     'expo-localization',
+    [
+      'expo-speech-recognition',
+      {
+        microphonePermission: PERMISSIONS.microphone,
+        speechRecognitionPermission: PERMISSIONS.speech,
+        androidSpeechServicePackages: ['com.google.android.googlequicksearchbox', 'com.google.android.tts', 'com.google.android.as'],
+      },
+    ],
     ['expo-splash-screen', { backgroundColor: '#ffffff', image: './assets/images/splash-icon.png', imageWidth: 120 }],
   ],
   experiments: { typedRoutes: true, reactCompiler: true },

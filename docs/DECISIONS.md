@@ -24,3 +24,13 @@ Each entry: what, why, and where the brief or prototype said otherwise.
 - **Done dot keeps the prototype's 36 px column** and reaches the 44 pt minimum with `hitSlop`.
 - **Settings icon** sits in the header bar after "Siguiente", where the prototype had its share button; the top right belongs to the branch.
 - **Undo depth 30** (prototype's value; brief asks for at least 20).
+
+## Voice
+
+- **Library:** `expo-speech-recognition` 58.2.0 (matches SDK 58). Continuous mode on both systems; when a recognizer ends by itself (pause, ~1 min on iOS, Android segment limits, `no-speech`), it is restarted within 30 ms and the words are kept (`src/voice/recognizer.ts`).
+- **Joining restarts:** `src/voice/join.ts` treats iOS results as the whole session and Android finals as new segments, and removes words an Android recognizer repeats at a join. A one-word overlap only counts for words of 5+ letters: dropping a real repeated short word is worse than showing it twice.
+- **"Apagar"** (left, while listening) stops without sending and keeps the words. Then the dock offers **"Enviar"** and **"Borrar"**; a mic tap continues from the kept words. After a failed request it offers **"Reintentar"** and **"Borrar"**. One rule everywhere: what she said stays until it is sent successfully or she presses Borrar.
+- **Screen readers:** with VoiceOver/TalkBack on, the recognizer starts 1.2 s after the tap so the reader's announcement is not transcribed, and the live transcript is hidden from the reader while listening.
+- **Locale:** first of es-DO, es-US, es-MX, es-419, es-ES that the recognizer lists; on-device recognition when that locale is installed, otherwise the network recognizer; if on-device fails with `not-allowed`, it falls back to network silently. Android 12 and below cannot list locales: they are tried in order on `language-not-supported`.
+- **Android without a recognizer:** `isRecognitionAvailable()` is checked before starting; the message tells her (or a family member) to install/enable Google speech services.
+- **Fake server** for development: `EXPO_PUBLIC_FAKE_AI=1` (only in `__DEV__`). **Transcript injection** for tests: `miagenda://?say=…` works only in development builds or builds with `EXPO_PUBLIC_E2E=1`.

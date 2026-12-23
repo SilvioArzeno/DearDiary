@@ -10,6 +10,7 @@ import { color } from '@/theme';
 import * as store from '@/data/store';
 import { useAgenda } from '@/data/store';
 import { seedIfEmpty } from '@/dev/seed';
+import { loadSettings } from '@/data/settings';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -17,7 +18,7 @@ export default function Layout() {
   const [fonts] = useFonts({ YesevaOne_400Regular, Figtree_400Regular, Figtree_500Medium, Figtree_600SemiBold });
   const ready = useAgenda((x) => x.ready);
   useEffect(() => {
-    store.load().then(seedIfEmpty);
+    loadSettings().then(store.load).then(seedIfEmpty);
   }, []);
   useEffect(() => {
     if (fonts && ready) SplashScreen.hideAsync().catch(() => {});

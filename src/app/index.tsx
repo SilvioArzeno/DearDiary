@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AppState, PanResponder, ScrollView, View, useWindowDimensions } from 'react-native';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { MES, addDays, fromKey, isDone, key, monday, plus, type Item } from '@core';
 import { Header } from '@/components/Header';
 import { WeekView } from '@/components/WeekView';
@@ -10,6 +10,9 @@ import { Dock } from '@/components/Dock';
 import * as store from '@/data/store';
 import { useAgenda } from '@/data/store';
 import { NARROW_MONTH, WIDE, color, space } from '@/theme';
+import { useVoice } from '@/voice/useVoice';
+import { settings } from '@/data/settings';
+import { track } from '@/analytics';
 import { s } from '@/strings';
 
 const todayKey = () => key(new Date());
@@ -38,8 +41,12 @@ export default function Main() {
   const items = useAgenda((x) => x.items);
   const hot = useAgenda((x) => x.hot);
   const log = useAgenda((x) => x.log);
-  const canUndo = useAgenda((x) => x.canUndo);
-  const [message, setMessage] = useState(s.hello);
+  const voice = useVoice({
+    onShow: (k) => {
+      setCur(k);
+      setMonth(false);
+    },
+  });
 
   // If she was looking at today when the date changed, follow it.
   const lastToday = useRef(today);
@@ -82,10 +89,29 @@ export default function Main() {
   const onDelete = (x: Item, k: string) => {
     store.run([{ op: 'delete', id: x.id, on: k, scope: x.rep ? 'one' : 'all' }], 'touch', today);
   };
-  const onUndo = async () => {
-    const r = await store.undo();
-    setMessage(r.ok ? s.undone : s.nothingToUndo);
-  };
+
+  // "Empezar a escuchar al abrir": opening the app counts as the first tap.
+  const startRef = useRef(voice.startListening);
+  startRef.current = voice.startListening;
+  const modeRef = useRef(voice.dock.mode);
+  modeRef.current = voice.dock.mode;
+  useEffect(() => {
+    const st = settings();
+    if (st.listenOnOpen && st.onboarded) startRef.current('app_open');
+    const sub = AppState.addEventListener('change', (a) => {
+      if (a === 'active' && settings().listenOnOpen && settings().onboarded && modeRef.current === 'off') startRef.current('app_open');
+    });
+    track('screen_viewed', { screen: 'main' });
+    return () => sub.remove();
+  }, []);
+
+  // Debug and end-to-end builds only: miagenda://?say=... sends text as if she had said it.
+  const { say } = useLocalSearchParams<{ say?: string }>();
+  const sendRef = useRef(voice.sendText);
+  sendRef.current = voice.sendText;
+  useEffect(() => {
+    if (say && (__DEV__ || process.env.EXPO_PUBLIC_E2E === '1')) sendRef.current(say);
+  }, [say]);
 
   const wide = width >= WIDE;
   return (
@@ -122,14 +148,8 @@ export default function Main() {
         </View>
       </ScrollView>
       <Dock
-        mode="off"
-        text={message}
-        you={null}
+        {...voice.dock}
         log={log}
-        status={s.status.off}
-        left={null}
-        right={canUndo ? { label: s.undo, onPress: onUndo } : null}
-        onMic={() => {}}
         onLayout={(ev) => setDockH(ev.nativeEvent.layout.height)}
       />
     </View>
