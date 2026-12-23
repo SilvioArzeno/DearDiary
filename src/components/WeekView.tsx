@@ -40,8 +40,9 @@ function Day({ k, first, items, today, hot, wide, onDone, onDelete }: Props & { 
     >
       <View
         style={{
-          width: 42,
-          height: 40,
+          minWidth: 42,
+          minHeight: 40,
+          paddingHorizontal: 4,
           borderRadius: radius.badge,
           alignItems: 'center',
           justifyContent: 'center',

@@ -274,6 +274,30 @@ const es = {
     see: 'Ver Mi Agenda Plus',
   },
 
+  // First run, after sign-in. One idea per screen, big text.
+  onboarding: {
+    next: 'Seguir',
+    skip: 'Ahora no',
+    step: (n: number, of: number) => `Paso ${n} de ${of}`,
+    howTitle: 'Así se usa',
+    how: [
+      'Toca el botón rosado una vez y háblame normal, como le hablas a una amiga.',
+      'Puedes tomarte tu tiempo: no me apago sola.',
+      'Cuando termines, toca otra vez el botón y lo anoto.',
+      'Si algo sale mal, toca “Deshacer”.',
+    ],
+    listenTitle: '¿Empiezo a escucharte al abrir?',
+    listenText: 'Así no tienes que tocar nada: abres la agenda y ya puedes hablar. Lo puedes cambiar en Ajustes.',
+    listenYes: 'Sí, escúchame al abrir',
+    listenNo: 'No, prefiero tocar',
+    notifyTitle: 'Avisos',
+    notifyText: 'Te aviso antes de tus citas y en la mañana te digo lo que tienes ese día. El teléfono te va a preguntar si me dejas mandarte avisos.',
+    notifyYes: 'Sí, avísame',
+    doneTitle: '¡Lista!',
+    doneText: 'Toca el botón rosado y dime lo primero que quieres anotar.',
+    start: 'Empezar',
+  },
+
   // Log entries in the dock (core.ts LogKind -> shown as is)
   logLine: (k: string, t: string, day: string, time: string | null, rep: string | null) =>
     `${t}, ${day}${time ? ', ' + time : ''}${rep ? ' (' + rep + ')' : ''}`,

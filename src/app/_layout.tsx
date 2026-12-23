@@ -12,7 +12,7 @@ import { color } from '@/theme';
 import * as store from '@/data/store';
 import { useAgenda } from '@/data/store';
 import { seedIfEmpty } from '@/dev/seed';
-import { loadSettings, settings } from '@/data/settings';
+import { loadSettings, settings, useSettings } from '@/data/settings';
 import { startSync } from '@/data/sync';
 import { configured, initAuth, onSignOut, useAuth } from '@/auth';
 // Module scope on purpose: defines the background notification tasks before a headless start.
@@ -37,6 +37,8 @@ export default function Layout() {
   const authReady = useAuth((a) => a.ready);
   const signedIn = useAuth((a) => !!a.session);
   const userId = useAuth((a) => a.session?.user.id ?? null);
+  // End-to-end test builds start on the agenda (docs/TESTING.md).
+  const onboarded = useSettings().onboarded || process.env.EXPO_PUBLIC_E2E === '1';
 
   useEffect(() => {
     let stops: (() => void)[] = [];
@@ -78,7 +80,10 @@ export default function Layout() {
         <Stack.Protected guard={!inside}>
           <Stack.Screen name="welcome" />
         </Stack.Protected>
-        <Stack.Protected guard={inside}>
+        <Stack.Protected guard={inside && !onboarded}>
+          <Stack.Screen name="onboarding" />
+        </Stack.Protected>
+        <Stack.Protected guard={inside && onboarded}>
           <Stack.Screen name="index" />
           <Stack.Screen name="settings" />
           <Stack.Screen name="consent" options={{ presentation: 'modal' }} />

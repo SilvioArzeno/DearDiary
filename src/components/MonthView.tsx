@@ -38,7 +38,7 @@ export function MonthView({ items, cur, today, width, narrow, onPick }: Props) {
                 accessibilityLabel={s.dayLabel(largo(k), cnt)}
                 style={{ flex: 1, minWidth: 0, minHeight: cellH, borderRadius: 18, padding: narrow ? 3 : 5, justifyContent: 'flex-start', alignItems: 'stretch', gap: 3, overflow: 'hidden' }}
               >
-                <View style={{ width: 36, height: 34, borderRadius: 13, alignSelf: 'center', alignItems: 'center', justifyContent: 'center', backgroundColor: isToday ? color.wine : undefined }}>
+                <View style={{ minWidth: 36, minHeight: 34, paddingHorizontal: 3, borderRadius: 13, alignSelf: 'center', alignItems: 'center', justifyContent: 'center', backgroundColor: isToday ? color.wine : undefined }}>
                   <T style={{ fontFamily: font.medium, fontSize: 16, lineHeight: 20, color: isToday ? '#fff' : out ? color.out : color.ink }}>{d.getDate()}</T>
                 </View>
                 {narrow ? (

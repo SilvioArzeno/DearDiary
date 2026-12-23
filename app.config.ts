@@ -23,7 +23,7 @@ const config: ExpoConfig = {
   android: {
     package: APP.bundleId,
     adaptiveIcon: {
-      backgroundColor: '#ffffff',
+      backgroundColor: '#fdeef3',
       foregroundImage: './assets/images/android-icon-foreground.png',
       backgroundImage: './assets/images/android-icon-background.png',
       monochromeImage: './assets/images/android-icon-monochrome.png',
@@ -55,7 +55,7 @@ const config: ExpoConfig = {
     'expo-apple-authentication',
     'expo-secure-store',
     ...(googleScheme ? [['@react-native-google-signin/google-signin', { iosUrlScheme: googleScheme }] as [string, unknown]] : []),
-    ['expo-splash-screen', { backgroundColor: '#ffffff', image: './assets/images/splash-icon.png', imageWidth: 120 }],
+    ['expo-splash-screen', { backgroundColor: '#ffffff', image: './assets/images/splash-icon.png', imageWidth: 200 }],
   ],
   experiments: { typedRoutes: true, reactCompiler: true },
 };
