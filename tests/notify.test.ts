@@ -195,3 +195,11 @@ test('wall-clock times are kept across a DST change (no UTC conversion)', () => 
     '2027-03-15 09:00',
   ]);
 });
+
+test('morning summary can be turned off', () => {
+  const items = [{ id: 'u', t: 'Pan', d: '2026-12-24', h: null, rep: null, ex: [], doneOn: [], done: false, del: false, c: 0 }];
+  const on = planNotifications(items, { today: '2026-12-23', time: '10:00' }, { remindBefore: 30, morningSummary: '08:00', hideOnLockScreen: false });
+  const off = planNotifications(items, { today: '2026-12-23', time: '10:00' }, { remindBefore: 30, morningSummary: '', hideOnLockScreen: false });
+  assert.equal(on.length, 1);
+  assert.equal(off.length, 0);
+});

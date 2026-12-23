@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import { AppState, PanResponder, ScrollView, View, useWindowDimensions } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { MES, addDays, fromKey, isDone, key, monday, plus, type Item } from '@core';
@@ -14,6 +14,7 @@ import { useVoice } from '@/voice/useVoice';
 import { settings } from '@/data/settings';
 import { track } from '@/analytics';
 import { s } from '@/strings';
+import { onOpenDay } from '@/notify';
 
 const todayKey = () => key(new Date());
 
@@ -32,6 +33,12 @@ function useToday() {
   return t;
 }
 
+// One week, or to the first day of the next or previous month.
+function shift(k: string, n: number, month: boolean) {
+  const d = fromKey(k);
+  return month ? key(new Date(d.getFullYear(), d.getMonth() + n, 1)) : addDays(k, 7 * n);
+}
+
 export default function Main() {
   const { width } = useWindowDimensions();
   const today = useToday();
@@ -48,6 +55,16 @@ export default function Main() {
     },
   });
 
+  // A tapped notification opens the week of its day.
+  useEffect(
+    () =>
+      onOpenDay((k) => {
+        setCur(k);
+        setMonth(false);
+      }),
+    [],
+  );
+
   // If she was looking at today when the date changed, follow it.
   const lastToday = useRef(today);
   useEffect(() => {
@@ -63,24 +80,18 @@ export default function Main() {
     ? s.monthHint
     : s.weekOf(`${m.getDate()}${m.getMonth() !== e.getMonth() ? ' de ' + MES[m.getMonth()] : ''}`, `${e.getDate()} de ${MES[e.getMonth()]}`);
 
-  const move = (n: number) =>
-    setCur((k) => {
-      const d = fromKey(k);
-      return month ? key(new Date(d.getFullYear(), d.getMonth() + n, 1)) : addDays(k, 7 * n);
-    });
-  const moveRef = useRef(move);
-  moveRef.current = move;
-
+  const move = (n: number) => setCur((k) => shift(k, n, month));
+  // Rebuilt when the view changes, since a swipe moves a week or a month.
   const swipe = useMemo(
     () =>
       PanResponder.create({
         onMoveShouldSetPanResponder: (_, g) => Math.abs(g.dx) > 24 && Math.abs(g.dx) > 2 * Math.abs(g.dy),
         onPanResponderRelease: (_, g) => {
-          if (g.dx < -60) moveRef.current(1);
-          else if (g.dx > 60) moveRef.current(-1);
+          if (g.dx < -60) setCur((k) => shift(k, 1, month));
+          else if (g.dx > 60) setCur((k) => shift(k, -1, month));
         },
       }),
-    [],
+    [month],
   );
 
   const onDone = (x: Item, k: string) => {
@@ -91,26 +102,22 @@ export default function Main() {
   };
 
   // "Empezar a escuchar al abrir": opening the app counts as the first tap.
-  const startRef = useRef(voice.startListening);
-  startRef.current = voice.startListening;
-  const modeRef = useRef(voice.dock.mode);
-  modeRef.current = voice.dock.mode;
-  useEffect(() => {
+  const listenOnOpen = useEffectEvent(() => {
     const st = settings();
-    if (st.listenOnOpen && st.onboarded) startRef.current('app_open');
-    const sub = AppState.addEventListener('change', (a) => {
-      if (a === 'active' && settings().listenOnOpen && settings().onboarded && modeRef.current === 'off') startRef.current('app_open');
-    });
+    if (st.listenOnOpen && st.onboarded && voice.dock.mode === 'off') voice.startListening('app_open');
+  });
+  useEffect(() => {
+    listenOnOpen();
+    const sub = AppState.addEventListener('change', (a) => a === 'active' && listenOnOpen());
     track('screen_viewed', { screen: 'main' });
     return () => sub.remove();
   }, []);
 
   // Debug and end-to-end builds only: miagenda://?say=... sends text as if she had said it.
   const { say } = useLocalSearchParams<{ say?: string }>();
-  const sendRef = useRef(voice.sendText);
-  sendRef.current = voice.sendText;
+  const sendSaid = useEffectEvent((t: string) => voice.sendText(t));
   useEffect(() => {
-    if (say && (__DEV__ || process.env.EXPO_PUBLIC_E2E === '1')) sendRef.current(say);
+    if (say && (__DEV__ || process.env.EXPO_PUBLIC_E2E === '1')) sendSaid(say);
   }, [say]);
 
   const wide = width >= WIDE;

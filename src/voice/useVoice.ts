@@ -18,6 +18,8 @@ import * as rec from './recognizer';
 import { speak, stopSpeaking } from './speak';
 import { wordCount } from './join';
 import { track } from '@/analytics';
+import { router } from 'expo-router';
+import { auth, configured } from '@/auth';
 
 const KEEP_AWAKE = 'listening';
 const now = () => {
@@ -64,6 +66,8 @@ export function useVoice({ onShow, onFirstTimedItem }: Hooks) {
     setText(s.fail[code]);
     track('voice_failed', { reason: code });
     if (code === 'limit') track('limit_reached', {});
+    // Her words stay in the dock; after she accepts she can tap Reintentar.
+    if (code === 'consent') router.push('/consent');
   };
 
   const send = useCallback(
@@ -88,6 +92,10 @@ export function useVoice({ onShow, onFirstTimedItem }: Hooks) {
         reply = listReply(store.items(), fast.from, fast.to, today);
         loud ||= fast.voz;
         onShow(fast.from);
+      } else if (configured && auth().session && !auth().consent) {
+        setMode('off');
+        fail(said, 'consent');
+        return;
       } else {
         const res = await understand({
           said,

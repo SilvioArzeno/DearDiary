@@ -1,6 +1,6 @@
 // The fixed wine dock: recent changes, what she said, the message or live transcript,
 // the mic button (a Send arrow while listening), two side actions and a status label.
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, ScrollView, View, useWindowDimensions, type LayoutChangeEvent, type ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { hora, largo, repText, type LogEntry } from '@core';
@@ -25,20 +25,20 @@ type Props = {
 };
 
 function useReducedMotion() {
-  const r = useRef(false);
+  const [r, setR] = useState(false);
   useEffect(() => {
-    AccessibilityInfo.isReduceMotionEnabled().then((v) => (r.current = v));
-    const sub = AccessibilityInfo.addEventListener('reduceMotionChanged', (v) => (r.current = v));
+    AccessibilityInfo.isReduceMotionEnabled().then(setR, () => {});
+    const sub = AccessibilityInfo.addEventListener('reduceMotionChanged', setR);
     return () => sub.remove();
   }, []);
   return r;
 }
 
 function useLoop(on: boolean, duration: number, reverse: boolean) {
-  const v = useRef(new Animated.Value(0)).current;
+  const [v] = useState(() => new Animated.Value(0));
   const reduced = useReducedMotion();
   useEffect(() => {
-    if (!on || reduced.current) {
+    if (!on || reduced) {
       v.setValue(0);
       return;
     }

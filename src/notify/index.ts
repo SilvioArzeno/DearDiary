@@ -440,3 +440,8 @@ export function startNotifications(): () => void {
 
 // For the settings screen: after changing remindBefore, morningSummary or hideOnLockScreen.
 export const settingsChanged = () => scheduleRefresh(0);
+
+// On sign-out or account deletion nothing of hers stays scheduled on the phone.
+export async function cancelAllNotifications() {
+  await Notifications.cancelAllScheduledNotificationsAsync().catch(() => {});
+}

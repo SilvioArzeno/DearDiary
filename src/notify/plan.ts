@@ -5,28 +5,11 @@
 // All dates and times are local wall-clock strings ("YYYY-MM-DD", "HH:MM"). Nothing is
 // converted to UTC here: the native layer builds a local Date from them, so a reminder at
 // 9:00 stays at 9:00 across DST changes, month ends and year ends.
-import { NO_REMINDER, addDays, hora, isDone, largo, occurrences, type Item } from '../../supabase/functions/_shared/core.ts';
+import { NO_REMINDER, addDays, isDone, occurrences, type Item } from '../../supabase/functions/_shared/core.ts';
+import { s } from '../strings.ts';
 
-// Spanish texts. To be moved into src/strings.ts (see docs/NOTIFY-CALENDAR.md).
-export const NOTIFY_TEXT = {
-  appTitle: 'Mi Agenda',
-  hiddenTitle: 'Recordatorio',
-  summaryTitle: 'Para hoy',
-  at: (h: string) => `Ahora, a las ${hora(h)}`,
-  todayAt: (h: string) => `Hoy a las ${hora(h)}`,
-  tomorrowAt: (h: string) => `Mañana a las ${hora(h)}`,
-  dayAt: (day: string, h: string) => `El ${largo(day)} a las ${hora(h)}`,
-  hiddenAt: (h: string) => `Tienes algo a las ${hora(h)}`,
-  hiddenTomorrowAt: (h: string) => `Tienes algo mañana a las ${hora(h)}`,
-  hiddenDayAt: (day: string, h: string) => `Tienes algo el ${largo(day)} a las ${hora(h)}`,
-  summary: (n: number, list: string) => `Tienes ${n} ${n === 1 ? 'pendiente' : 'pendientes'}: ${list}.`,
-  summaryHidden: (n: number) => `Tienes ${n} ${n === 1 ? 'pendiente' : 'pendientes'} para hoy.`,
-  andMore: (n: number) => `y ${n} más`,
-  done: 'Hecho',
-  snooze: 'En 1 hora',
-  channelReminders: 'Avisos',
-  channelSummary: 'Resumen de la mañana',
-};
+// Spanish texts live in src/strings.ts.
+export const NOTIFY_TEXT = s.notify;
 
 export type Kind = 'before' | 'at' | 'summary';
 export type NowLocal = { today: string; time: string };
@@ -129,7 +112,8 @@ export function planNotifications(
         });
       }
     }
-    for (const [day, list] of untimed) {
+    // An empty morningSummary means she turned the morning summary off.
+    for (const [day, list] of settings.morningSummary ? untimed : []) {
       list.sort((a, b) => a.c - b.c || a.id.localeCompare(b.id));
       const names = list.slice(0, SUMMARY_LIST).map((x) => x.t);
       const shown =

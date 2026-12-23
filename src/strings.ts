@@ -1,6 +1,8 @@
 // Every user-facing string. Spanish, addressing the user as "tú".
 // To add a language, copy this object, translate it, and pick it in `s` below.
 // Strings shared with the server (core.ts: month/day names, list replies) stay in core.ts.
+// No React Native imports here: the notification and calendar planners use it in Node tests.
+import { hora, largo } from '../supabase/functions/_shared/core.ts';
 
 const es = {
   // Main screen
@@ -93,6 +95,153 @@ const es = {
     upgrade: 'Hay una versión nueva de la agenda. Actualízala para seguir. No anoté nada.',
     notConfigured: 'Esta copia de la agenda no está conectada al servidor. No anoté nada.',
     generic: 'Algo falló y no anoté nada. Toca Reintentar.',
+  },
+
+  // Welcome and sign-in. Text fields exist only here.
+  auth: {
+    welcomeTitle: 'Mi Agenda',
+    welcomeText: 'Tu agenda, de viva voz. Tú hablas y yo lo anoto.',
+    apple: 'Entrar con Apple',
+    google: 'Entrar con Google',
+    email: 'Entrar con correo',
+    emailLabel: 'Tu correo',
+    passwordLabel: 'Una contraseña (6 letras o más)',
+    showPassword: 'Mostrar contraseña',
+    hidePassword: 'Ocultar contraseña',
+    signIn: 'Entrar',
+    signUp: 'Crear cuenta nueva',
+    haveAccount: 'Ya tengo cuenta',
+    noAccount: 'No tengo cuenta',
+    codeTitle: 'Te mandamos un código',
+    codeText: (email: string) => `Busca en tu correo ${email} un mensaje con 6 números y escríbelos aquí.`,
+    codeLabel: 'Código de 6 números',
+    confirm: 'Confirmar',
+    resend: 'Mandar el código otra vez',
+    resent: 'Listo, te lo mandé otra vez.',
+    forgot: 'Olvidé mi contraseña',
+    forgotSent: 'Te mandamos un correo para cambiar la contraseña.',
+    back: 'Volver',
+    working: 'Un momento…',
+    legal: 'Al entrar aceptas los Términos y la Política de privacidad.',
+    terms: 'Términos',
+    privacy: 'Privacidad',
+    errors: {
+      cancelled: '',
+      offline: 'No hay internet. Prueba otra vez cuando tengas conexión.',
+      badLogin: 'El correo o la contraseña no coinciden.',
+      badEmail: 'Ese correo no parece correcto.',
+      weakPassword: 'La contraseña necesita 6 letras o más.',
+      badCode: 'Ese código no sirve o ya venció. Pide otro.',
+      exists: 'Ya hay una cuenta con ese correo. Toca “Ya tengo cuenta”.',
+      notConfirmed: 'Falta confirmar tu correo con el código.',
+      tooMany: 'Demasiados intentos. Espera unos minutos.',
+      generic: 'No pude entrar. Prueba otra vez.',
+    },
+  },
+
+  // Permission to send what she says to Claude. Shown before the first use.
+  consent: {
+    title: 'Antes de empezar',
+    body: [
+      'Para entender lo que dices, la agenda manda a Claude, de la empresa Anthropic:',
+      '• lo que dijiste, escrito,',
+      '• tu fecha y hora,',
+      '• y las cosas de tu agenda que tienen que ver.',
+      'No mandamos tu nombre ni tu correo. Nuestro servidor no guarda lo que dices.',
+      'El reconocimiento de voz lo hace tu teléfono (Apple o Google).',
+    ],
+    accept: 'Acepto',
+    decline: 'Ahora no',
+    declined: 'Sin tu permiso no puedo entender lo que dices, pero puedes ver y marcar tu agenda. Puedes aceptar luego en Ajustes.',
+    more: 'Leer la política de privacidad',
+  },
+
+  // Account part of Settings.
+  account: {
+    title: 'Tu cuenta',
+    signedInAs: (who: string) => `Entraste como ${who}`,
+    export: 'Descargar mis datos',
+    exportDone: 'Listo, tus datos están en el archivo.',
+    signOut: 'Salir de la cuenta',
+    signOutConfirm: '¿Salir? Tu agenda queda guardada en tu cuenta.',
+    delete: 'Borrar mi cuenta',
+    deleteTitle: '¿Borrar tu cuenta para siempre?',
+    deleteText: 'Se borran tu agenda, tus ajustes y tu cuenta. No se puede deshacer.',
+    deleteSubscription: 'Si pagas una suscripción, bórrala también en la tienda (App Store o Google Play). Borrar la cuenta no la cancela.',
+    deleteYes: 'Sí, borrar todo',
+    deleteNo: 'No, volver',
+    deleted: 'Tu cuenta fue borrada.',
+    deleteFailed: 'No pude borrar la cuenta ahora. Revisa el internet y prueba otra vez.',
+    consentOn: 'Usar Claude para entenderte: sí',
+    consentOff: 'Usar Claude para entenderte: no',
+    consentGive: 'Dar permiso',
+    consentWithdraw: 'Quitar permiso',
+    localOnly: 'Esta copia no está conectada a una cuenta.',
+  },
+
+  // Notifications (src/notify)
+  notify: {
+    appTitle: 'Mi Agenda',
+    hiddenTitle: 'Recordatorio',
+    summaryTitle: 'Para hoy',
+    at: (h: string) => `Ahora, a las ${hora(h)}`,
+    todayAt: (h: string) => `Hoy a las ${hora(h)}`,
+    tomorrowAt: (h: string) => `Mañana a las ${hora(h)}`,
+    dayAt: (day: string, h: string) => `El ${largo(day)} a las ${hora(h)}`,
+    hiddenAt: (h: string) => `Tienes algo a las ${hora(h)}`,
+    hiddenTomorrowAt: (h: string) => `Tienes algo mañana a las ${hora(h)}`,
+    hiddenDayAt: (day: string, h: string) => `Tienes algo el ${largo(day)} a las ${hora(h)}`,
+    summary: (n: number, list: string) => `Tienes ${n} ${n === 1 ? 'pendiente' : 'pendientes'}: ${list}.`,
+    summaryHidden: (n: number) => `Tienes ${n} ${n === 1 ? 'pendiente' : 'pendientes'} para hoy.`,
+    andMore: (n: number) => `y ${n} más`,
+    done: 'Hecho',
+    snooze: 'En 1 hora',
+    channelReminders: 'Avisos',
+    channelSummary: 'Resumen de la mañana',
+  },
+
+  // Phone calendar (src/calendar)
+  calendar: {
+    calendarName: 'Mi Agenda',
+    notes: 'Creado por Mi Agenda. Los cambios se hacen en la app.',
+  },
+
+  // Settings screen
+  settingsScreen: {
+    title: 'Ajustes',
+    close: 'Cerrar ajustes',
+    voice: 'Voz',
+    readAloud: 'Leer respuestas en voz alta',
+    listenOnOpen: 'Empezar a escuchar al abrir',
+    reminders: 'Avisos',
+    remindBefore: 'Avisarme antes',
+    remindOptions: [
+      [0, 'Solo a la hora'],
+      [15, '15 minutos'],
+      [30, '30 minutos'],
+      [60, '1 hora'],
+      [1440, '1 día'],
+    ] as [number, string][],
+    morningSummary: 'Resumen de la mañana',
+    morningOptions: [
+      ['', 'No'],
+      ['07:00', '7:00 a. m.'],
+      ['08:00', '8:00 a. m.'],
+      ['09:00', '9:00 a. m.'],
+    ] as [string, string][],
+    hideOnLockScreen: 'Ocultar detalles en la pantalla bloqueada',
+    notificationsOff: 'Los avisos están apagados en el teléfono.',
+    notificationsTurnOn: 'Encender avisos',
+    exactAlarmHint: 'Para que los avisos lleguen a la hora exacta, permite «Alarmas y recordatorios».',
+    exactAlarmButton: 'Permitir',
+    calendar: 'Poner mis citas en el calendario del teléfono',
+    calendarHint: 'Se guardan en un calendario aparte llamado «Mi Agenda». No toco tus otros calendarios.',
+    calendarDenied: 'No tengo permiso para el calendario. Permítelo en Ajustes del teléfono.',
+    analytics: 'Ayudar a mejorar la app (datos de uso, sin lo que dices)',
+    help: 'Ayuda',
+    version: (v: string) => `Versión ${v}`,
+    on: 'Sí',
+    off: 'No',
   },
 
   // Log entries in the dock (core.ts LogKind -> shown as is)

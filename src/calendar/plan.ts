@@ -13,12 +13,10 @@
 // - Events on days before `today` are history: they are never removed or rewritten, even if
 //   the item later changes, so diffEvents leaves rows older than `keepFrom` alone.
 import { addDays, isDone, occurrences, type Item } from '../../supabase/functions/_shared/core.ts';
+import { s } from '../strings.ts';
 
-// Spanish texts. To be moved into src/strings.ts (see docs/NOTIFY-CALENDAR.md).
-export const CALENDAR_TEXT = {
-  calendarName: 'Mi Agenda',
-  notes: 'Creado por Mi Agenda. Los cambios se hacen en la app.',
-};
+// Spanish texts live in src/strings.ts.
+export const CALENDAR_TEXT = s.calendar;
 
 export const EVENT_MINUTES = 60;
 export const DAYS_AHEAD = 90;
