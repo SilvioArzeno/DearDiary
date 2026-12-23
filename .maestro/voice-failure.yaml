@@ -1,0 +1,36 @@
+# The fake fails on anything starting with "falla": nothing is added, her words are kept,
+# and the dock offers Reintentar and Borrar.
+appId: com.monolabs.miagenda
+name: Voice failure keeps the transcript
+tags:
+  - voice
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: 'Semana del .*'
+    timeout: 20000
+- openLink: 'miagenda://?say=falla%2020%20dentista'
+# s.fail.generic
+- extendedWaitUntil:
+    visible: 'Algo falló y no anoté nada\. Toca Reintentar\.'
+    timeout: 15000
+# s.you(said): Tú: “falla 20 dentista”
+- assertVisible: 'Tú: .falla 20 dentista.'
+- assertVisible: 'Reintentar'
+- assertVisible: 'Borrar'
+- assertNotVisible: '.*Anotado.*'
+- assertNotVisible: 'Hecho: .*'
+
+# Retrying fails the same way and still keeps the words.
+- tapOn: 'Reintentar'
+- extendedWaitUntil:
+    visible: 'Algo falló y no anoté nada\. Toca Reintentar\.'
+    timeout: 15000
+- assertVisible: 'Tú: .falla 20 dentista.'
+
+# Borrar drops them (s.discarded).
+- tapOn: 'Borrar'
+- assertVisible: 'Listo, lo borré\..*'
+- assertNotVisible: 'Reintentar'
+- assertNotVisible: 'Tú: .*'

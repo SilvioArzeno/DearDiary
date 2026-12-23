@@ -1,0 +1,34 @@
+# Launch, week/month toggle, previous/next/today.
+appId: com.monolabs.miagenda
+name: Agenda navigation
+tags:
+  - smoke
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: 'Semana del .*'
+    timeout: 20000
+# Mic button (s.micLabel.off)
+- assertVisible: 'Hablar'
+- assertVisible: 'Toca para hablar'
+
+# Month view and back (s.month, s.monthHint, s.week)
+- tapOn: 'Mes'
+- assertVisible: 'Toca un día para ver su semana\.'
+- assertVisible: 'Mes siguiente'
+- tapOn: 'Semana'
+- assertVisible: 'Semana del .*'
+- assertVisible: 'Semana siguiente'
+
+# Remember this week's subtitle, move away and come back.
+- copyTextFrom: 'Semana del .*'
+- tapOn: 'Semana siguiente'
+- assertNotVisible: '${maestro.copiedText}'
+- tapOn: 'Semana anterior'
+- assertVisible: '${maestro.copiedText}'
+- tapOn: 'Semana siguiente'
+- tapOn: 'Semana siguiente'
+- assertNotVisible: '${maestro.copiedText}'
+- tapOn: 'Hoy'
+- assertVisible: '${maestro.copiedText}'

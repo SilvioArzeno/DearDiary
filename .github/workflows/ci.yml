@@ -1,0 +1,96 @@
+# Checks every push and pull request. Needs no secrets.
+# The real-model eval (costs money) runs only when started by hand and only if
+# the ANTHROPIC_API_KEY repository secret exists.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      eval:
+        description: Run the real-model eval (needs the ANTHROPIC_API_KEY secret; costs money)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit, DB (PGlite) and server handler tests
+        run: npm test
+
+      - name: Prototype core tests
+        run: node reference/core.test.js
+
+      - name: Validate eval cases (no API key, no model calls)
+        run: node evals/run.ts
+        env:
+          ANTHROPIC_API_KEY: ''
+
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Type-check Supabase functions
+        run: deno check --no-lock --no-config supabase/functions/*/index.ts
+
+  eval:
+    # Manual only, so it never spends money on a push or pull request.
+    if: github.event_name == 'workflow_dispatch' && inputs.eval
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - name: Skip without a key
+        if: env.ANTHROPIC_API_KEY == ''
+        run: echo "::notice::ANTHROPIC_API_KEY secret is not set; skipping the real-model eval."
+
+      - uses: actions/checkout@v7
+        if: env.ANTHROPIC_API_KEY != ''
+
+      - uses: actions/setup-node@v7
+        if: env.ANTHROPIC_API_KEY != ''
+        with:
+          node-version: 26
+          cache: npm
+
+      - if: env.ANTHROPIC_API_KEY != ''
+        run: npm ci
+
+      - name: Run eval against the model
+        if: env.ANTHROPIC_API_KEY != ''
+        run: npm run eval
+
+      - name: Keep results
+        if: always() && env.ANTHROPIC_API_KEY != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: eval-results
+          path: evals/results/
+          if-no-files-found: ignore

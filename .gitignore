@@ -1,0 +1,28 @@
+node_modules/
+.expo/
+dist/
+web-build/
+ios/
+android/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+.env
+.env.*
+!.env.example
+expo-env.d.ts
+coverage/
+.DS_Store
+supabase/.temp/
+supabase/.branches/
+evals/results/
+# @generated expo skills start
+.claude/skills/expo-sqlite
+# @generated expo skills end
+
+# Store submission credentials
+google-service-account.json
+*.p8

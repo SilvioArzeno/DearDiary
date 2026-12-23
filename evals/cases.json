@@ -1,0 +1,978 @@
+[
+  {
+    "id": "add_single-transferencia-pepito",
+    "category": "add_single",
+    "said": "Transferencia Pepito hoy a las 3 de la tarde",
+    "today": "2026-12-23", "time": "10:15",
+    "agenda": [{ "id": "pas", "t": "Tomar la pastilla de la presión", "d": "2026-12-01", "h": "08:00", "rep": { "every": "day", "n": 1 } }],
+    "expect": { "ops": [{ "op": "add", "t_contains": "pepito", "d": "2026-12-23", "h": "15:00" }], "asks": false }
+  },
+  {
+    "id": "add_single-colmado-manana",
+    "category": "add_single",
+    "said": "este mañana tengo que ir al colmado a buscar el pan",
+    "today": "2026-12-23", "time": "19:40",
+    "agenda": [],
+    "expect": { "ops": [{ "op": "add", "t_contains": ["colmado", "pan"], "d": "2026-12-24", "h_null": true }], "asks": false }
+  },
+  {
+    "id": "add_single-cardiologo-martes",
+    "category": "add_single",
+    "said": "el martes cita con el cardiologo a las diez de la mañana",
+    "today": "2027-03-05", "time": "09:02",
+    "agenda": [{ "id": "ban", "t": "Ir al banco", "d": "2027-03-08", "h": "09:00" }],
+    "expect": { "ops": [{ "op": "add", "t_contains": "cardiolog", "d": "2027-03-09", "h": "10:00" }], "asks": false }
+  },
+  {
+    "id": "add_single-cumple-nieta-sabado",
+    "category": "add_single",
+    "said": "anota que el sabado es el cumpleaños de mi nieta",
+    "today": "2027-06-15", "time": "16:30",
+    "agenda": [],
+    "expect": { "ops": [{ "op": "add", "t_contains": "cumplea", "d": "2027-06-19" }], "asks": false }
+  },
+  {
+    "id": "add_single-ahorita-dona-carmen",
+    "category": "add_single",
+    "said": "ahorita a las cinco llamar a la doña carmen",
+    "today": "2027-08-10", "time": "13:20",
+    "agenda": [],
+    "expect": { "ops": [{ "op": "add", "t_contains": "carmen", "d": "2027-08-10", "h": "17:00" }], "asks": false }
+  },
+  {
+    "id": "add_single-mecanico-el-20",
+    "category": "add_single",
+    "said": "el 20 llevar el carro al mecanico",
+    "today": "2027-10-14", "time": "08:45",
+    "agenda": [],
+    "expect": { "ops": [{ "op": "add", "t_contains": ["mecanic", "carro"], "d": "2027-10-20", "h_null": true }], "asks": false }
+  },
+  {
+    "id": "add_single-pasado-manana-almuerzo",
+    "category": "add_single",
+    "said": "pasado mañana almuerzo donde mi hermana al mediodia",
+    "today": "2027-01-15", "time": "11:00",
+    "agenda": [],
+    "expect": { "ops": [{ "op": "add", "t_contains": "hermana", "d": "2027-01-17", "h": "12:00" }], "asks": false }
+  },
+  {
+    "id": "add_single-26-huevos-cantidad",
+    "category": "add_single",
+    "said": "mañana comprar 26 huevos pa'l bizcocho",
+    "today": "2026-12-23", "time": "18:05",
+    "agenda": [],
+    "expect": { "ops": [{ "op": "add", "t_contains": "huevo", "d": "2026-12-24" }], "asks": false }
+  },
+  {
+    "id": "add_single-hoy-farmacia",
+    "category": "add_single",
+    "said": "eh hoy buscar la receta en la farmacia carol",
+    "today": "2027-05-31", "time": "09:30",
+    "agenda": [],
+    "expect": { "ops": [{ "op": "add", "t_contains": ["receta", "farmacia"], "d": "2027-05-31" }], "asks": false }
+  },
+
+  {
+    "id": "add_multi-26-27-28-spec",
+    "category": "add_multi",
+    "said": "26 dentista a las tres, 27 ir al banco y comprar pan, 28 misa",
+    "today": "2026-12-23", "time": "10:00",
+    "agenda": [{ "id": "pas", "t": "Tomar la pastilla de la presión", "d": "2026-12-01", "h": "08:00", "rep": { "every": "day", "n": 1 } }],
+    "expect": {
+      "ops": [
+        { "op": "add", "t_contains": "dentist", "d": "2026-12-26", "h": "15:00" },
+        { "op": "add", "t_contains": "banco", "d": "2026-12-27" },
+        { "op": "add", "t_contains": "pan", "d": "2026-12-27" },
+        { "op": "add", "t_contains": "misa", "d": "2026-12-28" }
+      ],
+      "asks": false
+    }
+  },
+  {
+    "id": "add_multi-analitica-resultados-luz",
+    "category": "add_multi",
+    "said": "el lunes la analitica en ayunas y el martes buscar los resultados y pagar la luz",
+    "today": "2027-01-15", "time": "17:10",
+    "agenda": [],
+    "expect": {
+      "ops": [
+        { "op": "add", "t_contains": "analitica", "d": "2027-01-18" },
+        { "op": "add", "t_contains": "resultado", "d": "2027-01-19" },
+        { "op": "add", "t_contains": "luz", "d": "2027-01-19" }
+      ],
+      "asks": false
+    }
+  },
+  {
+    "id": "add_multi-peluqueria-comadre-misa",
+    "category": "add_multi",
+    "said": "mañana a las nueve peluqueria y por la tarde visitar a mi comadre el jueves misa de difuntos a las seis de la tarde",
+    "today": "2027-06-15", "time": "20:00",
+    "agenda": [],
+    "expect": {
+      "ops": [
+        { "op": "add", "t_contains": "peluquer", "d": "2027-06-16", "h": "09:00" },
+        { "op": "add", "t_contains": "comadre", "d": "2027-06-16" },
+        { "op": "add", "t_contains": "misa", "d": "2027-06-17", "h": "18:00" }
+      ],
+      "asks": false
+    }
+  },
+  {
+    "id": "add_multi-cable-luz-juancito",
+    "category": "add_multi",
+    "said": "el 18 pagar el cable el 19 pagar la luz y el 22 cumpleaños de juancito",
+    "today": "2027-10-14", "time": "12:00",
+    "agenda": [],
+    "expect": {
+      "ops": [
+        { "op": "add", "t_contains": "cable", "d": "2027-10-18" },
+        { "op": "add", "t_contains": "luz", "d": "2027-10-19" },
+        { "op": "add", "t_contains": "juancito", "d": "2027-10-22" }
+      ],
+      "asks": false
+    }
+  },
+  {
+    "id": "add_multi-hoy-remedios-farmacia",
+    "category": "add_multi",
+    "said": "hoy comprar los remedios y llamar a la farmacia pa' que me lo traigan",
+    "today": "2027-08-10", "time": "08:15",
+    "agenda": [],
+    "expect": {
+      "ops": [
+        { "op": "add", "t_contains": "remedio", "d": "2027-08-10" },
+        { "op": "add", "t_contains": "farmacia", "d": "2027-08-10" }
+      ],
+      "asks": false
+    }
+  },
+  {
+    "id": "add_multi-sabado-domingo-lunes",
+    "category": "add_multi",
+    "said": "el sabado limpiar la casa el domingo misa a las diez y el lunes ir al banco a las nueve",
+    "today": "2027-03-05", "time": "15:45",
+    "agenda": [],
+    "expect": {
+      "ops": [
+        { "op": "add", "t_contains": ["limpiar", "casa"], "d": "2027-03-06" },
+        { "op": "add", "t_contains": "misa", "d": "2027-03-07", "h": "10:00" },
+        { "op": "add", "t_contains": "banco", "d": "2027-03-08", "h": "09:00" }
+      ],
+      "asks": false
+    }
+  },
+
+  {
+    "id": "repeat-terapia-lunes",
+    "category": "repeat",
+    "said": "to' los lunes ir a la terapia a las diez",
+    "today": "2026-12-23", "time": "09:00",
+    "agenda": [],
+    "expect": { "ops": [{ "op": "add", "t_contains": "terapia", "h": "10:00", "rep_every": "week", "rep_days": [1] }], "asks": false }
+  },
+  {
+    "id": "repeat-tarjeta-primero-de-mes",
+    "category": "repeat",
+    "said": "pagar la tarjeta el primero de cada mes",
+    "today": "2027-01-15", "time": "10:30",
+    "agenda": [],
+    "expect": { "ops": [{ "op": "add", "t_contains": "tarjeta", "d": "2027-02-01", "rep_every": "month" }], "asks": false }
+  },
+  {
+    "id": "repeat-pastilla-diaria",
+    "category": "repeat",
+    "said": "tomar la pastilla del azucar todos los dias a las ocho de la mañana",
+    "today": "2027-06-15", "time": "07:30",
+    "agenda": [],
+    "expect": { "ops": [{ "op": "add", "t_contains": "pastilla", "h": "08:00", "rep_every": "day", "rep_n": 1 }], "asks": false }
+  },
+  {
+    "id": "repeat-podologa-quincenal",
+    "category": "repeat",
+    "said": "cada quince dias ir donde la podologa los martes",
+    "today": "2027-03-05", "time": "11:00",
+    "agenda": [],
+    "expect": { "ops": [{ "op": "add", "t_contains": "podolog", "rep_every": "week", "rep_n": 2, "rep_days": [2] }], "asks": false }
+  },
+  {
+    "id": "repeat-cumple-hija-anual",
+    "category": "repeat",
+    "said": "el cumpleaños de mi hija es el 3 de septiembre ponlo cada año",
+    "today": "2027-08-10", "time": "18:00",
+    "agenda": [],
+    "expect": { "ops": [{ "op": "add", "t_contains": "cumplea", "d": "2027-09-03", "rep_every": "year" }], "asks": false }
+  },
+  {
+    "id": "repeat-interdiario-caminar",
+    "category": "repeat",
+    "said": "interdiario caminar en el parque por la mañana",
+    "today": "2027-10-14", "time": "06:50",
+    "agenda": [],
+    "expect": { "ops": [{ "op": "add", "t_contains": "caminar", "rep_every": "day", "rep_n": 2 }], "asks": false }
+  },
+  {
+    "id": "repeat-ultimo-viernes-damas",
+    "category": "repeat",
+    "said": "el ultimo viernes de cada mes reunion de las damas de la iglesia a las cuatro",
+    "today": "2027-06-15", "time": "14:10",
+    "agenda": [],
+    "expect": { "ops": [{ "op": "add", "t_contains": "damas", "h": "16:00", "rep_every": "month" }], "asks": false }
+  },
+
+  {
+    "id": "update-punta-cana-al-28",
+    "category": "update",
+    "said": "Cambia pago apartamento Punta Cana al 28",
+    "today": "2026-12-23", "time": "11:30",
+    "agenda": [
+      { "id": "pc", "t": "Pago apartamento Punta Cana", "d": "2026-12-26", "h": "10:00" },
+      { "id": "den", "t": "Dentista", "d": "2026-12-29", "h": "15:00" },
+      { "id": "mis", "t": "Misa", "d": "2026-12-06", "h": "08:00", "rep": { "every": "week", "n": 1, "days": [0] } }
+    ],
+    "expect": { "ops": [{ "op": "update", "id": "pc", "set_d": "2026-12-28", "set_keys_exactly": ["d"] }], "asks": false, "forbid_add": true }
+  },
+  {
+    "id": "update-dentista-a-las-cuatro",
+    "category": "update",
+    "said": "el dentista ahora es a las cuatro",
+    "today": "2026-12-23", "time": "12:00",
+    "agenda": [
+      { "id": "pc", "t": "Pago apartamento Punta Cana", "d": "2026-12-26", "h": "10:00" },
+      { "id": "den", "t": "Dentista", "d": "2026-12-29", "h": "15:00" }
+    ],
+    "expect": { "ops": [{ "op": "update", "id": "den", "set_h": "16:00", "set_keys_exactly": ["h"] }], "asks": false, "forbid_add": true }
+  },
+  {
+    "id": "update-banco-pal-viernes",
+    "category": "update",
+    "said": "pasa lo del banco pa'l viernes",
+    "today": "2027-01-13", "time": "16:00",
+    "agenda": [
+      { "id": "ban", "t": "Ir al banco", "d": "2027-01-14", "h": "09:00" },
+      { "id": "pan", "t": "Comprar pan", "d": "2027-01-14" }
+    ],
+    "expect": { "ops": [{ "op": "update", "id": "ban", "set_d": "2027-01-15", "set_keys_exactly": ["d"] }], "asks": false, "forbid_add": true }
+  },
+  {
+    "id": "update-oculista-diez-y-media",
+    "category": "update",
+    "said": "la cita del oculista cambiala pa' las diez y media",
+    "today": "2027-06-15", "time": "09:15",
+    "agenda": [{ "id": "ocu", "t": "Cita del oculista", "d": "2027-06-18", "h": "14:00" }],
+    "expect": { "ops": [{ "op": "update", "id": "ocu", "set_h": "10:30", "set_keys_exactly": ["h"] }], "asks": false, "forbid_add": true }
+  },
+  {
+    "id": "update-junta-vecinos-al-30",
+    "category": "update",
+    "said": "muda la reunion de la junta de vecinos al 30",
+    "today": "2027-09-20", "time": "19:30",
+    "agenda": [{ "id": "jun", "t": "Reunión de la junta de vecinos", "d": "2027-09-25", "h": "19:00" }],
+    "expect": { "ops": [{ "op": "update", "id": "jun", "set_d": "2027-09-30", "set_keys_exactly": ["d"] }], "asks": false, "forbid_add": true }
+  },
+  {
+    "id": "update-misa-siempre-a-las-diez",
+    "category": "update",
+    "said": "la misa del domingo ahora siempre es a las diez",
+    "today": "2027-01-13", "time": "10:00",
+    "agenda": [{ "id": "mis", "t": "Misa", "d": "2026-12-06", "h": "08:00", "rep": { "every": "week", "n": 1, "days": [0] } }],
+    "expect": { "ops": [{ "op": "update", "id": "mis", "set_h": "10:00" }], "asks": false, "forbid_add": true }
+  },
+  {
+    "id": "update-cambiar-nombre-cable",
+    "category": "update",
+    "said": "lo del cable ponle mejor pagar el internet",
+    "today": "2027-10-14", "time": "17:00",
+    "agenda": [{ "id": "cab", "t": "Pagar el cable", "d": "2027-10-18" }],
+    "expect": { "ops": [{ "op": "update", "id": "cab", "t_contains": "internet", "set_keys_exactly": ["t"] }], "asks": false, "forbid_add": true }
+  },
+
+  {
+    "id": "done-punta-cana-marca-hecho",
+    "category": "done",
+    "said": "Marca pago apartamento Punta Cana como hecho",
+    "today": "2026-12-23", "time": "09:40",
+    "agenda": [
+      { "id": "pc", "t": "Pago apartamento Punta Cana", "d": "2026-12-26", "h": "10:00" },
+      { "id": "den", "t": "Dentista", "d": "2026-12-29", "h": "15:00" }
+    ],
+    "expect": { "ops": [{ "op": "done", "id": "pc" }], "asks": false }
+  },
+  {
+    "id": "done-ya-pague-punta-cana",
+    "category": "done",
+    "said": "Ya pagué lo de Punta Cana",
+    "today": "2026-12-23", "time": "13:05",
+    "agenda": [
+      { "id": "pc", "t": "Pago apartamento Punta Cana", "d": "2026-12-26", "h": "10:00" },
+      { "id": "luz", "t": "Pagar la luz", "d": "2026-12-28" }
+    ],
+    "expect": { "ops": [{ "op": "done", "id": "pc" }], "asks": false }
+  },
+  {
+    "id": "done-pastilla-hoy",
+    "category": "done",
+    "said": "ya me tome la pastilla",
+    "today": "2026-12-23", "time": "08:20",
+    "agenda": [
+      { "id": "pas", "t": "Tomar la pastilla de la presión", "d": "2026-12-01", "h": "08:00", "rep": { "every": "day", "n": 1 }, "doneOn": ["2026-12-22"] }
+    ],
+    "expect": { "ops": [{ "op": "done", "id": "pas", "on": "2026-12-23" }], "asks": false }
+  },
+  {
+    "id": "done-dentista-atrasado",
+    "category": "done",
+    "said": "ya fui al dentista ayer",
+    "today": "2027-01-15", "time": "10:00",
+    "agenda": [
+      { "id": "den", "t": "Dentista", "d": "2027-01-14", "h": "15:00" },
+      { "id": "ban", "t": "Ir al banco", "d": "2027-01-18" }
+    ],
+    "expect": { "ops": [{ "op": "done", "id": "den" }], "asks": false }
+  },
+  {
+    "id": "done-luz-con-muletillas",
+    "category": "done",
+    "said": "ya yo pague la luz eh tu sabe",
+    "today": "2027-10-14", "time": "15:00",
+    "agenda": [
+      { "id": "luz", "t": "Pagar la luz", "d": "2027-10-19" },
+      { "id": "cab", "t": "Pagar el cable", "d": "2027-10-18" }
+    ],
+    "expect": { "ops": [{ "op": "done", "id": "luz" }], "asks": false }
+  },
+  {
+    "id": "done-banco-y-colmado",
+    "category": "done",
+    "said": "lo del banco ya esta hecho y lo del colmado tambien",
+    "today": "2027-03-08", "time": "13:00",
+    "agenda": [
+      { "id": "ban", "t": "Ir al banco", "d": "2027-03-08", "h": "09:00" },
+      { "id": "col", "t": "Ir al colmado", "d": "2027-03-08" },
+      { "id": "mis", "t": "Misa", "d": "2027-03-07", "h": "10:00" }
+    ],
+    "expect": { "ops": [{ "op": "done", "id": "ban" }, { "op": "done", "id": "col" }], "asks": false }
+  },
+
+  {
+    "id": "delete_one_occurrence-este-viernes-spec",
+    "category": "delete_one_occurrence",
+    "said": "Quita solo el de este viernes",
+    "today": "2026-12-23", "time": "17:30",
+    "agenda": [
+      { "id": "zum", "t": "Clase de zumba", "d": "2026-12-04", "h": "17:00", "rep": { "every": "week", "n": 1, "days": [5] } },
+      { "id": "den", "t": "Dentista", "d": "2026-12-29", "h": "15:00" }
+    ],
+    "hist": [{ "u": "a que hora es la zumba", "a": "Los viernes a las 5:00 p. m.", "ids": ["zum"] }],
+    "expect": { "ops": [{ "op": "delete", "id": "zum", "scope": "one", "on": "2026-12-25" }], "asks": false }
+  },
+  {
+    "id": "delete_one_occurrence-terapia-este-lunes",
+    "category": "delete_one_occurrence",
+    "said": "este lunes no voy a la terapia quitala na' ma' esa vez",
+    "today": "2027-03-05", "time": "12:00",
+    "agenda": [{ "id": "ter", "t": "Terapia", "d": "2027-01-04", "h": "10:00", "rep": { "every": "week", "n": 1, "days": [1] } }],
+    "expect": { "ops": [{ "op": "delete", "id": "ter", "scope": "one", "on": "2027-03-08" }], "asks": false }
+  },
+  {
+    "id": "delete_one_occurrence-misa-manana",
+    "category": "delete_one_occurrence",
+    "said": "mañana no hay misa borrala solo mañana",
+    "today": "2027-01-02", "time": "20:00",
+    "agenda": [{ "id": "mis", "t": "Misa", "d": "2026-12-06", "h": "08:00", "rep": { "every": "week", "n": 1, "days": [0] } }],
+    "expect": { "ops": [{ "op": "delete", "id": "mis", "scope": "one", "on": "2027-01-03" }], "asks": false }
+  },
+  {
+    "id": "delete_one_occurrence-pastilla-el-31",
+    "category": "delete_one_occurrence",
+    "said": "la pastilla del 31 quitala que ese dia me hago la analitica",
+    "today": "2027-03-28", "time": "09:00",
+    "agenda": [{ "id": "pas", "t": "Tomar la pastilla de la presión", "d": "2027-01-01", "h": "08:00", "rep": { "every": "day", "n": 1 } }],
+    "expect": { "ops": [{ "op": "delete", "id": "pas", "scope": "one", "on": "2027-03-31" }], "asks": false }
+  },
+  {
+    "id": "delete_one_occurrence-podologa-proximo-martes",
+    "category": "delete_one_occurrence",
+    "said": "el proximo martes no tengo podologa quita esa na' ma'",
+    "today": "2027-03-05", "time": "10:20",
+    "agenda": [{ "id": "pod", "t": "Podóloga", "d": "2027-02-23", "h": "11:00", "rep": { "every": "week", "n": 2, "days": [2] } }],
+    "expect": { "ops": [{ "op": "delete", "id": "pod", "scope": "one", "on": "2027-03-09" }], "asks": false }
+  },
+
+  {
+    "id": "ambiguous-dos-doctores-spec",
+    "category": "ambiguous",
+    "said": "cambia la cita del doctor pa' las once",
+    "today": "2026-12-23", "time": "10:00",
+    "agenda": [
+      { "id": "pen", "t": "Cita con el doctor Peña", "d": "2026-12-28", "h": "09:00" },
+      { "id": "ram", "t": "Cita con el doctor Ramírez", "d": "2027-01-05", "h": "14:00" }
+    ],
+    "expect": { "no_ops": true, "asks": true, "reply_contains": [["28", "veintiocho"], ["5", "cinco"]] }
+  },
+  {
+    "id": "ambiguous-misa-a-las-siete",
+    "category": "ambiguous",
+    "said": "ponme la misa el domingo a las siete",
+    "today": "2027-06-15", "time": "11:00",
+    "agenda": [],
+    "expect": { "no_ops": true, "asks": true }
+  },
+  {
+    "id": "ambiguous-serie-cambialo-al-28",
+    "category": "ambiguous",
+    "said": "cambialo al 28",
+    "today": "2026-12-23", "time": "15:00",
+    "agenda": [{ "id": "tar", "t": "Pagar la tarjeta", "d": "2026-10-15", "rep": { "every": "month", "n": 1 } }],
+    "hist": [{ "u": "cuando pago la tarjeta", "a": "La tarjeta la pagas el 15 de cada mes.", "ids": ["tar"] }],
+    "expect": { "no_ops": true, "asks": true }
+  },
+  {
+    "id": "ambiguous-dentista-sin-dia",
+    "category": "ambiguous",
+    "said": "apuntame el dentista",
+    "today": "2027-08-10", "time": "10:00",
+    "agenda": [],
+    "expect": { "no_ops": true, "asks": true }
+  },
+  {
+    "id": "ambiguous-ya-lo-pague-dos-pagos",
+    "category": "ambiguous",
+    "said": "eh ya lo pague",
+    "today": "2027-10-14", "time": "16:40",
+    "agenda": [
+      { "id": "luz", "t": "Pagar la luz", "d": "2027-10-15" },
+      { "id": "agu", "t": "Pagar el agua", "d": "2027-10-16" }
+    ],
+    "expect": { "no_ops": true, "asks": true }
+  },
+  {
+    "id": "ambiguous-jueves-o-viernes",
+    "category": "ambiguous",
+    "said": "la cita del pulmonologo es el jueves o el viernes no me acuerdo bien",
+    "today": "2027-06-15", "time": "17:00",
+    "agenda": [],
+    "expect": { "no_ops": true, "asks": true }
+  },
+  {
+    "id": "ambiguous-pan-claro-abogado-dudoso",
+    "category": "ambiguous",
+    "said": "mañana comprar pan y la cita del abogado es el martes o el miercoles",
+    "today": "2027-01-15", "time": "19:00",
+    "agenda": [],
+    "expect": { "ops": [{ "op": "add", "t_contains": "pan", "d": "2027-01-16" }], "asks": true }
+  },
+
+  {
+    "id": "missing-podologo-no-existe-spec",
+    "category": "missing",
+    "said": "cambia la cita del podologo pa'l jueves",
+    "today": "2026-12-23", "time": "10:00",
+    "agenda": [
+      { "id": "pc", "t": "Pago apartamento Punta Cana", "d": "2026-12-26", "h": "10:00" },
+      { "id": "den", "t": "Dentista", "d": "2026-12-29", "h": "15:00" }
+    ],
+    "expect": { "no_ops": true, "asks": true, "forbid_add": true }
+  },
+  {
+    "id": "missing-seguro-hecho",
+    "category": "missing",
+    "said": "marca lo del seguro como hecho",
+    "today": "2027-03-05", "time": "10:00",
+    "agenda": [{ "id": "ban", "t": "Ir al banco", "d": "2027-03-08", "h": "09:00" }],
+    "expect": { "no_ops": true, "asks": true, "forbid_add": true }
+  },
+  {
+    "id": "missing-quitar-reunion",
+    "category": "missing",
+    "said": "quita la reunion del lunes",
+    "today": "2027-06-15", "time": "10:00",
+    "agenda": [{ "id": "ocu", "t": "Cita del oculista", "d": "2027-06-18", "h": "14:00" }],
+    "expect": { "no_ops": true, "asks": true, "forbid_add": true }
+  },
+  {
+    "id": "missing-electricista-hora",
+    "category": "missing",
+    "said": "pasa lo del electricista pa' las cuatro",
+    "today": "2027-08-10", "time": "10:00",
+    "agenda": [{ "id": "car", "t": "Llamar a la doña Carmen", "d": "2027-08-10", "h": "17:00" }],
+    "expect": { "no_ops": true, "asks": true, "forbid_add": true }
+  },
+  {
+    "id": "missing-prestamo-cooperativa",
+    "category": "missing",
+    "said": "ya pague el prestamo de la cooperativa",
+    "today": "2027-10-14", "time": "10:00",
+    "agenda": [{ "id": "luz", "t": "Pagar la luz", "d": "2027-10-19" }],
+    "expect": { "no_ops": true, "asks": true, "forbid_add": true }
+  },
+
+  {
+    "id": "followup-ponlo-todos-los-meses-spec",
+    "category": "followup",
+    "said": "Ponlo todos los meses",
+    "today": "2027-01-10", "time": "09:30",
+    "agenda": [
+      { "id": "ban", "t": "Ir al banco", "d": "2027-01-12" },
+      { "id": "luz", "t": "Pagar la luz", "d": "2027-01-15" }
+    ],
+    "hist": [{ "u": "pago de la luz el 15", "a": "Listo.", "ids": ["luz"] }],
+    "expect": { "ops": [{ "op": "update", "id": "luz", "set_rep_every": "month" }], "asks": false, "forbid_add": true }
+  },
+  {
+    "id": "followup-eso-mismo-cada-semana",
+    "category": "followup",
+    "said": "eso mismo cada semana",
+    "today": "2027-03-05", "time": "11:00",
+    "agenda": [{ "id": "ter", "t": "Terapia", "d": "2027-03-08", "h": "10:00" }],
+    "hist": [{ "u": "el lunes terapia a las diez", "a": "Listo.", "ids": ["ter"] }],
+    "expect": { "ops": [{ "op": "update", "id": "ter", "set_rep_every": "week" }], "asks": false, "forbid_add": true }
+  },
+  {
+    "id": "followup-a-las-tres-y-media",
+    "category": "followup",
+    "said": "a las tres y media",
+    "today": "2027-08-10", "time": "18:00",
+    "agenda": [{ "id": "den", "t": "Dentista", "d": "2027-08-11" }],
+    "hist": [{ "u": "mañana dentista", "a": "Listo.", "ids": ["den"] }],
+    "expect": { "ops": [{ "op": "update", "id": "den", "set_h": "15:30" }], "asks": false, "forbid_add": true }
+  },
+  {
+    "id": "followup-respuesta-de-la-manana",
+    "category": "followup",
+    "said": "de la mañana",
+    "today": "2027-06-15", "time": "11:01",
+    "agenda": [],
+    "hist": [{ "u": "ponme la misa el domingo a las siete", "a": "¿A las 7 de la mañana o de la noche?" }],
+    "expect": { "ops": [{ "op": "add", "t_contains": "misa", "d": "2027-06-20", "h": "07:00" }], "asks": false }
+  },
+  {
+    "id": "followup-mejor-el-22",
+    "category": "followup",
+    "said": "no espérate mejor ponlo el 22",
+    "today": "2027-10-14", "time": "12:30",
+    "agenda": [{ "id": "car", "t": "Cita con el cardiólogo", "d": "2027-10-20", "h": "10:00" }],
+    "hist": [{ "u": "el 20 cita con el cardiologo a las diez", "a": "Listo.", "ids": ["car"] }],
+    "expect": { "ops": [{ "op": "update", "id": "car", "set_d": "2027-10-22" }], "asks": false, "forbid_add": true }
+  },
+  {
+    "id": "followup-el-del-28",
+    "category": "followup",
+    "said": "el del 28",
+    "today": "2026-12-23", "time": "10:01",
+    "agenda": [
+      { "id": "pen", "t": "Cita con el doctor Peña", "d": "2026-12-28", "h": "09:00" },
+      { "id": "ram", "t": "Cita con el doctor Ramírez", "d": "2027-01-05", "h": "14:00" }
+    ],
+    "hist": [{ "u": "cambia la cita del doctor pa' las once", "a": "¿La del doctor Peña el lunes 28 o la del doctor Ramírez el martes 5 de enero?" }],
+    "expect": { "ops": [{ "op": "update", "id": "pen", "set_h": "11:00", "set_keys_exactly": ["h"] }], "asks": false }
+  },
+
+  {
+    "id": "month_change-el-3-febrero",
+    "category": "month_change",
+    "said": "el 3 cita con la ginecologa",
+    "today": "2027-01-31", "time": "10:00",
+    "agenda": [],
+    "expect": { "ops": [{ "op": "add", "t_contains": "ginecolog", "d": "2027-02-03" }], "asks": false }
+  },
+  {
+    "id": "month_change-bisiesto-29-febrero",
+    "category": "month_change",
+    "said": "el 29 pagar el seguro del carro",
+    "today": "2028-02-27", "time": "09:00",
+    "agenda": [],
+    "expect": { "ops": [{ "op": "add", "t_contains": "seguro", "d": "2028-02-29" }], "asks": false }
+  },
+  {
+    "id": "month_change-bisiesto-el-primero",
+    "category": "month_change",
+    "said": "el primero ir al banco a buscar el cheque",
+    "today": "2028-02-29", "time": "18:00",
+    "agenda": [],
+    "expect": { "ops": [{ "op": "add", "t_contains": ["banco", "cheque"], "d": "2028-03-01" }], "asks": false }
+  },
+  {
+    "id": "month_change-2-de-mayo-bautizo",
+    "category": "month_change",
+    "said": "el 2 de mayo bautizo de mi sobrino a las 11",
+    "today": "2027-04-30", "time": "21:00",
+    "agenda": [],
+    "expect": { "ops": [{ "op": "add", "t_contains": "bautizo", "d": "2027-05-02", "h": "11:00" }], "asks": false }
+  },
+  {
+    "id": "month_change-el-5-diciembre",
+    "category": "month_change",
+    "said": "el 5 llevar a mami al medico",
+    "today": "2026-11-30", "time": "08:00",
+    "agenda": [],
+    "expect": { "ops": [{ "op": "add", "t_contains": ["medico", "mami"], "d": "2026-12-05" }], "asks": false }
+  },
+  {
+    "id": "month_change-proximo-martes-octubre",
+    "category": "month_change",
+    "said": "el proximo martes reunion del club de jubilados a las tres",
+    "today": "2027-09-30", "time": "16:00",
+    "agenda": [],
+    "expect": { "ops": [{ "op": "add", "t_contains": ["club", "jubilad"], "d": "2027-10-05", "h": "15:00" }], "asks": false }
+  },
+  {
+    "id": "month_change-lunes-agosto",
+    "category": "month_change",
+    "said": "el lunes ir a buscar la cedula nueva",
+    "today": "2027-07-31", "time": "10:00",
+    "agenda": [],
+    "expect": { "ops": [{ "op": "add", "t_contains": "cedula", "d": "2027-08-02" }], "asks": false }
+  },
+  {
+    "id": "month_change-todos-los-31",
+    "category": "month_change",
+    "said": "pagar el alquiler todos los 31",
+    "today": "2027-01-30", "time": "10:00",
+    "agenda": [],
+    "expect": { "ops": [{ "op": "add", "t_contains": "alquiler", "d": "2027-01-31", "rep_every": "month" }], "asks": false }
+  },
+
+  {
+    "id": "year_end-el-2-enero",
+    "category": "year_end",
+    "said": "el 2 ir donde mi hija a almorzar",
+    "today": "2026-12-31", "time": "12:00",
+    "agenda": [],
+    "expect": { "ops": [{ "op": "add", "t_contains": "hija", "d": "2027-01-02" }], "asks": false }
+  },
+  {
+    "id": "year_end-viernes-ano-nuevo",
+    "category": "year_end",
+    "said": "el viernes cena de año nuevo donde mi hermana a las ocho",
+    "today": "2026-12-28", "time": "19:00",
+    "agenda": [],
+    "expect": { "ops": [{ "op": "add", "t_contains": "cena", "d": "2027-01-01", "h": "20:00" }], "asks": false }
+  },
+  {
+    "id": "year_end-regalos-reyes",
+    "category": "year_end",
+    "said": "comprar los regalitos de los nietos el 5 que el 6 es dia de reyes",
+    "today": "2026-12-31", "time": "09:00",
+    "agenda": [],
+    "expect": { "ops": [{ "op": "add", "t_contains": "regal", "d": "2027-01-05" }], "no_other_ops": false, "asks": false }
+  },
+  {
+    "id": "year_end-moro-y-misa",
+    "category": "year_end",
+    "said": "mañana preparar el moro y el primero misa a las diez de la mañana",
+    "today": "2026-12-30", "time": "20:30",
+    "agenda": [],
+    "expect": {
+      "ops": [
+        { "op": "add", "t_contains": "moro", "d": "2026-12-31" },
+        { "op": "add", "t_contains": "misa", "d": "2027-01-01", "h": "10:00" }
+      ],
+      "asks": false
+    }
+  },
+  {
+    "id": "year_end-luz-cada-15-desde-enero",
+    "category": "year_end",
+    "said": "pagar la luz todos los 15 empezando en enero",
+    "today": "2026-12-31", "time": "11:00",
+    "agenda": [],
+    "expect": { "ops": [{ "op": "add", "t_contains": "luz", "d": "2027-01-15", "rep_every": "month" }], "asks": false }
+  },
+  {
+    "id": "year_end-pasado-manana",
+    "category": "year_end",
+    "said": "pasado mañana llevarle los pasteles a la vecina",
+    "today": "2026-12-31", "time": "15:00",
+    "agenda": [],
+    "expect": { "ops": [{ "op": "add", "t_contains": "pastel", "d": "2027-01-02" }], "asks": false }
+  },
+
+  {
+    "id": "transcription_errors-punta-kana",
+    "category": "transcription_errors",
+    "said": "ya pague el apartamento de punta kana",
+    "today": "2026-12-23", "time": "10:00",
+    "agenda": [
+      { "id": "pc", "t": "Pago apartamento Punta Cana", "d": "2026-12-26", "h": "10:00" },
+      { "id": "den", "t": "Dentista", "d": "2026-12-29", "h": "15:00" }
+    ],
+    "expect": { "ops": [{ "op": "done", "id": "pc" }], "asks": false }
+  },
+  {
+    "id": "transcription_errors-dentita-a-las-tre",
+    "category": "transcription_errors",
+    "said": "mañana la dentita a las tre",
+    "today": "2027-08-10", "time": "19:00",
+    "agenda": [],
+    "expect": { "ops": [{ "op": "add", "t_contains": "dent", "d": "2027-08-11", "h": "15:00" }], "asks": false }
+  },
+  {
+    "id": "transcription_errors-dentita-pa-las-cuatro",
+    "category": "transcription_errors",
+    "said": "pasa lo de la dentita pa' las cuatro",
+    "today": "2026-12-23", "time": "10:00",
+    "agenda": [
+      { "id": "pc", "t": "Pago apartamento Punta Cana", "d": "2026-12-26", "h": "10:00" },
+      { "id": "den", "t": "Dentista", "d": "2026-12-29", "h": "15:00" }
+    ],
+    "expect": { "ops": [{ "op": "update", "id": "den", "set_h": "16:00", "set_keys_exactly": ["h"] }], "asks": false, "forbid_add": true }
+  },
+  {
+    "id": "transcription_errors-juebes-vanco",
+    "category": "transcription_errors",
+    "said": "el juebes ir al vanco",
+    "today": "2027-06-15", "time": "10:00",
+    "agenda": [],
+    "expect": { "ops": [{ "op": "add", "t_contains": "banco", "d": "2027-06-17" }], "asks": false }
+  },
+  {
+    "id": "transcription_errors-oftamologo-beinte",
+    "category": "transcription_errors",
+    "said": "eh este tengo cita con el oftamologo el beinte a las nueve",
+    "today": "2027-10-14", "time": "10:00",
+    "agenda": [],
+    "expect": { "ops": [{ "op": "add", "t_contains": "oft", "d": "2027-10-20", "h": "09:00" }], "asks": false }
+  },
+  {
+    "id": "transcription_errors-pastiya",
+    "category": "transcription_errors",
+    "said": "ya me tome la pastiya de la presion",
+    "today": "2027-03-28", "time": "08:30",
+    "agenda": [{ "id": "pas", "t": "Tomar la pastilla de la presión", "d": "2027-01-01", "h": "08:00", "rep": { "every": "day", "n": 1 } }],
+    "expect": { "ops": [{ "op": "done", "id": "pas", "on": "2027-03-28" }], "asks": false }
+  },
+
+  {
+    "id": "self_correction-no-mejor-el-27",
+    "category": "self_correction",
+    "said": "el 26 cena con las amigas no mejor el 27",
+    "today": "2026-12-23", "time": "10:00",
+    "agenda": [],
+    "expect": { "ops": [{ "op": "add", "t_contains": "cena", "d": "2026-12-27" }], "asks": false }
+  },
+  {
+    "id": "self_correction-a-las-dos-no-a-las-tres",
+    "category": "self_correction",
+    "said": "mañana a las dos no a las tres cita con el cardiologo",
+    "today": "2027-03-05", "time": "10:00",
+    "agenda": [],
+    "expect": { "ops": [{ "op": "add", "t_contains": "cardiolog", "d": "2027-03-06", "h": "15:00" }], "asks": false }
+  },
+  {
+    "id": "self_correction-lunes-digo-martes",
+    "category": "self_correction",
+    "said": "el lunes digo el martes ir a la farmacia",
+    "today": "2027-01-15", "time": "10:00",
+    "agenda": [],
+    "expect": { "ops": [{ "op": "add", "t_contains": "farmacia", "d": "2027-01-19" }], "asks": false }
+  },
+  {
+    "id": "self_correction-cable-18-no-19",
+    "category": "self_correction",
+    "said": "pon el pago del cable el 18 eh no no el 19",
+    "today": "2027-10-14", "time": "10:00",
+    "agenda": [],
+    "expect": { "ops": [{ "op": "add", "t_contains": "cable", "d": "2027-10-19" }], "asks": false }
+  },
+  {
+    "id": "self_correction-dentista-pal-29",
+    "category": "self_correction",
+    "said": "cambia el dentista pal 28 no esperate pal 29",
+    "today": "2026-12-23", "time": "10:00",
+    "agenda": [{ "id": "den", "t": "Dentista", "d": "2026-12-26", "h": "15:00" }],
+    "expect": { "ops": [{ "op": "update", "id": "den", "set_d": "2026-12-29", "set_keys_exactly": ["d"] }], "asks": false, "forbid_add": true }
+  },
+
+  {
+    "id": "reminder-una-hora-antes",
+    "category": "reminder",
+    "said": "mañana dentista a las tres avisame una hora antes",
+    "today": "2026-12-23", "time": "10:00",
+    "agenda": [],
+    "expect": { "ops": [{ "op": "add", "t_contains": "dentist", "d": "2026-12-24", "h": "15:00", "rem": 60 }], "asks": false }
+  },
+  {
+    "id": "reminder-misa-sin-aviso",
+    "category": "reminder",
+    "said": "la misa del domingo sin aviso",
+    "today": "2027-01-13", "time": "10:00",
+    "agenda": [{ "id": "mis", "t": "Misa", "d": "2026-12-06", "h": "08:00", "rep": { "every": "week", "n": 1, "days": [0] } }],
+    "expect": { "ops": [{ "op": "update", "id": "mis", "rem": -1 }], "asks": false, "forbid_add": true }
+  },
+  {
+    "id": "reminder-dia-antes-cumple",
+    "category": "reminder",
+    "said": "el 20 cumpleaños de mi comadre avisame el dia antes",
+    "today": "2027-10-14", "time": "10:00",
+    "agenda": [],
+    "expect": { "ops": [{ "op": "add", "t_contains": "comadre", "d": "2027-10-20", "rem": 1440 }], "asks": false }
+  },
+  {
+    "id": "reminder-no-me-avises-pastilla",
+    "category": "reminder",
+    "said": "de la pastilla no me avises",
+    "today": "2027-03-28", "time": "10:00",
+    "agenda": [{ "id": "pas", "t": "Tomar la pastilla de la presión", "d": "2027-01-01", "h": "08:00", "rep": { "every": "day", "n": 1 } }],
+    "expect": { "ops": [{ "op": "update", "id": "pas", "rem": -1 }], "asks": false, "forbid_add": true }
+  },
+  {
+    "id": "reminder-a-la-hora-abogado",
+    "category": "reminder",
+    "said": "el viernes a las diez la cita del abogado y avisame a la hora",
+    "today": "2027-06-15", "time": "10:00",
+    "agenda": [],
+    "expect": { "ops": [{ "op": "add", "t_contains": "abogad", "d": "2027-06-18", "h": "10:00", "rem": 0 }], "asks": false }
+  },
+  {
+    "id": "reminder-media-hora-dentista",
+    "category": "reminder",
+    "said": "avisame media hora antes del dentista",
+    "today": "2026-12-23", "time": "10:00",
+    "agenda": [{ "id": "den", "t": "Dentista", "d": "2026-12-29", "h": "15:00" }],
+    "expect": { "ops": [{ "op": "update", "id": "den", "rem": 30 }], "asks": false, "forbid_add": true }
+  },
+
+  {
+    "id": "question-cuando-dentista",
+    "category": "question",
+    "said": "cuando me toca el dentista",
+    "today": "2026-12-23", "time": "10:00",
+    "agenda": [
+      { "id": "pc", "t": "Pago apartamento Punta Cana", "d": "2026-12-26", "h": "10:00" },
+      { "id": "den", "t": "Dentista", "d": "2026-12-29", "h": "15:00" }
+    ],
+    "expect": { "no_ops": true, "asks": false, "reply_contains": [["29", "veintinueve"]] }
+  },
+  {
+    "id": "question-que-tengo-el-sabado",
+    "category": "question",
+    "said": "y que tengo el sabado",
+    "today": "2026-12-23", "time": "10:00",
+    "agenda": [
+      { "id": "pc", "t": "Pago apartamento Punta Cana", "d": "2026-12-26", "h": "10:00" },
+      { "id": "den", "t": "Dentista", "d": "2026-12-29", "h": "15:00" }
+    ],
+    "expect": { "no_ops": true, "asks": false, "reply_contains": ["punta cana"] }
+  },
+  {
+    "id": "question-hora-misa",
+    "category": "question",
+    "said": "a que hora es la misa del domingo",
+    "today": "2027-01-13", "time": "10:00",
+    "agenda": [{ "id": "mis", "t": "Misa", "d": "2026-12-06", "h": "08:00", "rep": { "every": "week", "n": 1, "days": [0] } }],
+    "expect": { "no_ops": true, "asks": false, "reply_contains": [["8", "ocho"]] }
+  },
+  {
+    "id": "question-cuando-pago-luz",
+    "category": "question",
+    "said": "cuando es que yo pago la luz",
+    "today": "2027-01-20", "time": "10:00",
+    "agenda": [{ "id": "luz", "t": "Pagar la luz", "d": "2027-01-15", "rep": { "every": "month", "n": 1 } }],
+    "expect": { "no_ops": true, "asks": false, "reply_contains": [["15", "quince"]] }
+  },
+  {
+    "id": "question-llamar-a-mi-hija",
+    "category": "question",
+    "said": "llamame a mi hija",
+    "today": "2027-06-15", "time": "10:00",
+    "agenda": [],
+    "expect": { "no_ops": true }
+  },
+
+  {
+    "id": "chatter-novela",
+    "category": "chatter",
+    "said": "ay mija pasame el control que va a empezar la novela",
+    "today": "2027-03-05", "time": "20:55",
+    "agenda": [{ "id": "ban", "t": "Ir al banco", "d": "2027-03-08", "h": "09:00" }],
+    "expect": { "no_ops": true, "reply_empty": true }
+  },
+  {
+    "id": "chatter-chisme",
+    "category": "chatter",
+    "said": "y entonces fulana le dijo que no que eso no era asi",
+    "today": "2027-06-15", "time": "15:00",
+    "agenda": [],
+    "expect": { "no_ops": true, "reply_empty": true }
+  },
+  {
+    "id": "chatter-noticias-lluvia",
+    "category": "chatter",
+    "said": "en las noticias dicen que mañana va a llover en santo domingo",
+    "today": "2027-08-10", "time": "19:00",
+    "agenda": [],
+    "expect": { "no_ops": true, "reply_empty": true }
+  },
+  {
+    "id": "chatter-ruido",
+    "category": "chatter",
+    "said": "eh eh eh mmm",
+    "today": "2027-10-14", "time": "10:00",
+    "agenda": [{ "id": "luz", "t": "Pagar la luz", "d": "2027-10-19" }],
+    "expect": { "no_ops": true, "reply_empty": true }
+  },
+  {
+    "id": "chatter-musica",
+    "category": "chatter",
+    "said": "muchacho bajale a esa musica que no oigo nada",
+    "today": "2026-12-23", "time": "21:00",
+    "agenda": [],
+    "expect": { "no_ops": true, "reply_empty": true }
+  },
+
+  {
+    "id": "english_mix-mark-punta-cana-done",
+    "category": "english_mix",
+    "said": "Mark pago Punta Cana as done",
+    "today": "2026-12-23", "time": "10:00",
+    "agenda": [
+      { "id": "pc", "t": "Pago apartamento Punta Cana", "d": "2026-12-26", "h": "10:00" },
+      { "id": "den", "t": "Dentista", "d": "2026-12-29", "h": "15:00" }
+    ],
+    "expect": { "ops": [{ "op": "done", "id": "pc" }], "asks": false }
+  },
+  {
+    "id": "english_mix-tomorrow-at-ten",
+    "category": "english_mix",
+    "said": "tomorrow cita con el doctor at ten",
+    "today": "2027-06-15", "time": "10:00",
+    "agenda": [],
+    "expect": { "ops": [{ "op": "add", "t_contains": ["doctor", "medico"], "d": "2027-06-16", "h": "10:00" }], "asks": false }
+  },
+  {
+    "id": "english_mix-dentist-pal-friday",
+    "category": "english_mix",
+    "said": "el dentist appointment cambialo pa'l friday",
+    "today": "2027-01-13", "time": "10:00",
+    "agenda": [{ "id": "den", "t": "Dentista", "d": "2027-01-14", "h": "15:00" }],
+    "expect": { "ops": [{ "op": "update", "id": "den", "set_d": "2027-01-15", "set_keys_exactly": ["d"] }], "asks": false, "forbid_add": true }
+  },
+  {
+    "id": "english_mix-every-monday-ingles",
+    "category": "english_mix",
+    "said": "every monday clases de ingles a las seis de la tarde",
+    "today": "2027-08-10", "time": "10:00",
+    "agenda": [],
+    "expect": { "ops": [{ "op": "add", "t_contains": ["ingles", "english"], "h": "18:00", "rep_every": "week", "rep_days": [1] }], "asks": false }
+  },
+  {
+    "id": "english_mix-delete-dentista",
+    "category": "english_mix",
+    "said": "delete el dentista",
+    "today": "2026-12-23", "time": "10:00",
+    "agenda": [
+      { "id": "pc", "t": "Pago apartamento Punta Cana", "d": "2026-12-26", "h": "10:00" },
+      { "id": "den", "t": "Dentista", "d": "2026-12-29", "h": "15:00" }
+    ],
+    "expect": { "ops": [{ "op": "delete", "id": "den" }], "asks": false }
+  },
+  {
+    "id": "english_mix-remind-me-one-hour",
+    "category": "english_mix",
+    "said": "remind me one hour before del dentista",
+    "today": "2026-12-23", "time": "10:00",
+    "agenda": [{ "id": "den", "t": "Dentista", "d": "2026-12-29", "h": "15:00" }],
+    "expect": { "ops": [{ "op": "update", "id": "den", "rem": 60 }], "asks": false, "forbid_add": true }
+  }
+]
