@@ -22,3 +22,7 @@ evals/results/
 # @generated expo skills start
 .claude/skills/expo-sqlite
 # @generated expo skills end
+
+# Store submission credentials
+google-service-account.json
+*.p8

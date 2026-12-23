@@ -1,0 +1,35 @@
+# "Says" a sentence the fake AI understands, checks it is added, then undoes it.
+# src/ai/fake.ts: "<day number> <task> [a las <h>]" adds it on the next day with that
+# number and shows that week, so the day chosen here does not matter.
+appId: com.monolabs.miagenda
+name: Voice add and undo (injected transcript)
+tags:
+  - voice
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: 'Semana del .*'
+    timeout: 20000
+- openLink: 'miagenda://?say=15%20recoger%20lentes%20a%20las%203'
+# Reply from the fake, then the change log line "Anotado: ..." in the dock.
+- extendedWaitUntil:
+    visible: 'Listo\.'
+    timeout: 15000
+- assertVisible: 'Anotado.*Recoger lentes.*'
+- scrollUntilVisible:
+    element:
+      text: 'Hecho: Recoger lentes'
+    direction: DOWN
+    centerElement: true
+    timeout: 10000
+- assertVisible: 'Recoger lentes'
+- assertVisible: '3:00.*'
+
+# Undo (s.undo -> s.undone)
+- tapOn: 'Deshacer'
+- extendedWaitUntil:
+    visible: 'Listo, lo deshice\.'
+    timeout: 5000
+- assertNotVisible: 'Recoger lentes'
+- assertNotVisible: 'Hecho: Recoger lentes'

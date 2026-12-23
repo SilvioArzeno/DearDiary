@@ -1,0 +1,59 @@
+# Settings opens from its accessibility label, a switch toggles, and it closes.
+appId: com.monolabs.miagenda
+name: Settings
+tags:
+  - smoke
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: 'Semana del .*'
+    timeout: 20000
+- tapOn: 'Ajustes'
+- extendedWaitUntil:
+    visible: 'Cerrar ajustes'
+    timeout: 5000
+# Local-only copy (s.account.localOnly)
+- scrollUntilVisible:
+    element:
+      text: 'Esta copia no está conectada a una cuenta\.'
+    direction: DOWN
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      text: 'Leer respuestas en voz alta'
+    direction: UP
+    timeout: 10000
+
+# Off by default (DEFAULT settings.readAloud = false). The checked state is
+# asserted on Android only: iOS reports switch state differently.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertVisible:
+          text: 'Leer respuestas en voz alta'
+          checked: false
+- tapOn: 'Leer respuestas en voz alta'
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertVisible:
+          text: 'Leer respuestas en voz alta'
+          checked: true
+# Back to the default.
+- tapOn: 'Leer respuestas en voz alta'
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertVisible:
+          text: 'Leer respuestas en voz alta'
+          checked: false
+
+- tapOn: 'Cerrar ajustes'
+- extendedWaitUntil:
+    visible: 'Semana del .*'
+    timeout: 5000
+- assertVisible: 'Hablar'

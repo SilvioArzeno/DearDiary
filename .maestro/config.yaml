@@ -1,0 +1,14 @@
+# Maestro workspace. Run all: maestro test .maestro
+# Needs a local-only E2E build (eas.json profile "e2e"): no Supabase, EXPO_PUBLIC_E2E=1,
+# EXPO_PUBLIC_FAKE_AI=1. Texts come from src/strings.ts; keep them in sync.
+flows:
+  - '*.yaml'
+  - '!config.yaml'
+executionOrder:
+  continueOnFailure: true
+  flowsOrder:
+    - agenda
+    - voice-add-undo
+    - voice-failure
+    - settings
+    - mark-done
