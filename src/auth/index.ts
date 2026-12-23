@@ -8,7 +8,7 @@ import { supabase } from './supabase';
 import { setTokenProvider } from '@/ai/understand';
 import * as db from '@/data/db';
 import * as store from '@/data/store';
-import { setSettings } from '@/data/settings';
+import { loadSettings, setSettings } from '@/data/settings';
 import { track } from '@/analytics';
 import { applyAnalyticsChoice } from '@/analytics/posthog';
 
@@ -45,7 +45,10 @@ setTokenProvider(async () => {
 // A different person signing in on this phone must not see the last person's agenda.
 async function adopt(session: Session) {
   const owner = await db.getKV('owner');
-  if (owner && owner !== session.user.id) await store.reset();
+  if (owner && owner !== session.user.id) {
+    await store.reset(); // also clears settings and the sync cursor
+    await loadSettings();
+  }
   await db.setKV('owner', session.user.id);
   await refreshProfile();
 }
@@ -206,7 +209,8 @@ export async function setConsent(given: boolean): Promise<Result> {
 
 async function clearLocal() {
   for (const f of signOutHooks) await Promise.resolve(f()).catch(() => {});
-  await store.reset();
+  await store.reset(); // clears items, settings, calendar map and sync cursor
+  await loadSettings();
   await db.setKV('owner', null);
   await db.setKV('sync.cursor', null);
 }

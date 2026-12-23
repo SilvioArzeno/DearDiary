@@ -34,3 +34,84 @@ Each entry: what, why, and where the brief or prototype said otherwise.
 - **Locale:** first of es-DO, es-US, es-MX, es-419, es-ES that the recognizer lists; on-device recognition when that locale is installed, otherwise the network recognizer; if on-device fails with `not-allowed`, it falls back to network silently. Android 12 and below cannot list locales: they are tried in order on `language-not-supported`.
 - **Android without a recognizer:** `isRecognitionAvailable()` is checked before starting; the message tells her (or a family member) to install/enable Google speech services.
 - **Fake server** for development: `EXPO_PUBLIC_FAKE_AI=1` (only in `__DEV__`). **Transcript injection** for tests: `miagenda://?say=…` works only in development builds or builds with `EXPO_PUBLIC_E2E=1`.
+
+## Server (phase 3)
+
+- **One schema migration**, row level security on every table. Clients can only
+  update `profiles.name, time_zone, ai_consent_*, analytics` (column grants); plan
+  fields are written only by the RevenueCat webhook via `apply_plan`, which ignores
+  events older than the last one applied.
+- **Items** are stored as `data jsonb` plus `u` (client change time) and `deleted`.
+  `push_items` keeps the latest `u`; ties are broken by comparing the row text, so all
+  phones converge on the same value. Rows stamped more than 10 minutes in the future
+  are rejected and returned to the client.
+- **Client merge:** instead of copying the server's tie-break into the app, the app
+  pushes, then re-reads exactly the rows it pushed and accepts the server's version.
+- **Limits** are one SQL function (`begin_request`) that locks her `usage_daily` row,
+  so parallel requests queue and cannot pass the limit. A failed Claude call is
+  refunded. The daily limit uses her local date; the server rejects a `today` more than
+  one day from UTC, so changing the phone date cannot reset the limit.
+- **Global spend cap** per UTC day in `usage_global`; when crossed, requests return
+  `paused` and one `ai_global_cap_reached` event goes to PostHog.
+- **The handler is a plain function** (`_shared/understand.ts`) with its database,
+  Claude and PostHog calls passed in, so Node tests run it with fakes. The Deno entry
+  is only wiring. Functions pass `deno check`.
+- **Anthropic SDK pinned to 1.24.0 in the function**: 1.25.0 was younger than Deno's
+  24-hour minimum dependency age when checked. Bump it later; the request shape is
+  built in `claude.ts`, not by SDK helpers.
+- **Account deletion** also asks RevenueCat and PostHog to delete their copies (when
+  their keys are set) and revokes the Apple token, then deletes the auth user; all
+  tables cascade. Each extra step is best effort and never blocks deletion.
+- **No name from Google or email.** The profile name is saved only from Sign in with
+  Apple's first sign-in, as the privacy policy says.
+- **DB tests use PGlite** (Postgres in WASM) with stand-ins for Supabase's roles and
+  `auth.uid()`. PGlite has one connection, so true parallel requests are not tested
+  here; the row lock is standard Postgres behaviour and must be checked on the hosted
+  database (`docs/SETUP.md` §9).
+
+## Accounts and sync (phase 4)
+
+- Session is stored in SecureStore, split into parts (values should stay small).
+- When a different account signs in on the same phone, local data is wiped first.
+- Without `EXPO_PUBLIC_SUPABASE_URL/ANON_KEY` the app is local-only: no sign-in
+  screen, the agenda works, understanding says it is not connected.
+- Google is offered only when its client ids are set; the Google config plugin is
+  added only when the iOS URL scheme is set, so builds work without Google.
+- Consent is checked in the app before calling the server (saves a request) and again
+  on the server; refusing keeps the agenda usable.
+
+## Notifications and calendar (phases 5–6)
+
+- Built by the planners in `src/notify/plan.ts` and `src/calendar/plan.ts` (pure,
+  tested) with native wiring next to them; details in `docs/NOTIFY-CALENDAR.md`.
+- Refresh reschedules only what changed (ids include a hash); snoozes survive.
+- Android: `USE_EXACT_ALARM` + `SCHEDULE_EXACT_ALARM`; the library falls back to
+  inexact alarms when exact ones are not allowed.
+- iOS calendar uses full access (write-only cannot update or delete our own events).
+  Events live only in a dedicated "Mi Agenda" calendar and carry a marker in their
+  notes; events without our marker are never touched.
+- Morning summary can be turned off (empty time).
+
+## Analytics (phase 7)
+
+- Session replay is **off**: the SDK needs an extra native plugin for it, and App
+  Store guideline 2.5.14 requires explicit consent and a visible indicator.
+- Exceptions are captured with their messages blanked (they could quote her words).
+- GeoIP off; touch and screen autocapture off (labels can be item titles).
+- Nothing is sent before her analytics choice is read (`defaultOptIn: false`).
+  Analytics stays on by default as the spec says; `docs/STORE.md` notes that EU/UK
+  users normally need opt-in and suggests an onboarding question if launched there.
+
+## Billing (phase 8)
+
+- RevenueCat app user id = Supabase user id, so the webhook can map events.
+- The paywall opens on the daily limit only when both the PostHog flag and the
+  RevenueCat key are present. The server applies plan limits only when
+  `app_config.paywall_enabled` is on; both switches must be flipped together.
+
+## Onboarding and assets (phase 9)
+
+- Onboarding after sign-in; the listen-on-open offer defaults to "no". E2E builds
+  skip onboarding so Maestro flows start on the agenda.
+- Icon and splash are rendered from the prototype's bougainvillea symbols with
+  headless Chrome (`assets/source/`).
