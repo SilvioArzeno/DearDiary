@@ -1,5 +1,5 @@
 // POST /functions/v1/understand — see ../_shared/understand.ts for the handler.
-import Anthropic from 'npm:@anthropic-ai/sdk@1';
+import Anthropic from 'npm:@anthropic-ai/sdk@1.24.0';
 import { handleUnderstand, type Config } from '../_shared/understand.ts';
 import { admin, capture, env, userFromToken } from '../_shared/server.ts';
 

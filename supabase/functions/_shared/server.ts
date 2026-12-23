@@ -1,6 +1,6 @@
 // Wiring shared by the Deno Edge Functions: the service-role client, PostHog capture,
 // and small response helpers. Deno-only (npm: imports); not imported by tests.
-import { createClient } from 'npm:@supabase/supabase-js@2';
+import { createClient } from 'npm:@supabase/supabase-js@2.121.0';
 
 export const env = (k: string) => Deno.env.get(k) ?? '';
 
